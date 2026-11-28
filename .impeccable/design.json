@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T13:00:00Z",
+  "generatedAt": "2026-11-28T14:00:00Z",
   "title": "Design System: When response matters",
   "extensions": {
     "colorMeta": {
@@ -145,13 +145,25 @@
         "displayName": "Display",
         "purpose": "Masthead title only, with the teal circle as its o."
       },
+      "display-mobile": {
+        "displayName": "Display Mobile",
+        "purpose": "Masthead title at ≤900px."
+      },
       "headline": {
         "displayName": "Headline",
         "purpose": "Page title (h1) of each section page."
       },
+      "headline-mobile": {
+        "displayName": "Headline Mobile",
+        "purpose": "Page title at ≤900px."
+      },
       "dek": {
         "displayName": "Dek",
         "purpose": "Home page thesis sentence, set as its h1."
+      },
+      "dek-mobile": {
+        "displayName": "Dek Mobile",
+        "purpose": "Thesis at ≤900px."
       },
       "title": {
         "displayName": "Title",
@@ -161,25 +173,57 @@
         "displayName": "Title Small",
         "purpose": "h3 inside departments."
       },
+      "name": {
+        "displayName": "Name",
+        "purpose": "Team table first column."
+      },
+      "name-mobile": {
+        "displayName": "Name Mobile",
+        "purpose": "Team name when rows stack at ≤600px."
+      },
+      "index-title": {
+        "displayName": "Index Title",
+        "purpose": "h3 in the compact domain index."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Intro paragraphs and domain descriptions at the measure."
+      },
       "body": {
         "displayName": "Body",
-        "purpose": "All reading text, old-style figures, 68ch measure."
+        "purpose": "All reading text, old-style figures, 68ch measure; 1.55 line-height at ≤600px."
+      },
+      "prompt": {
+        "displayName": "Prompt",
+        "purpose": "Literal asker prompts only (Courier Prime)."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Italic masthead subtitle."
       },
       "note": {
         "displayName": "Note",
-        "purpose": "Italic subtitle, department notes, footnotes."
+        "purpose": "Serif notes: department notes, footnotes, index blurbs, status line, footer."
       },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Uppercase table heads, footer labels, divergence dimension."
+      "gantt-desc": {
+        "displayName": "Gantt Description",
+        "purpose": "WP descriptions under Gantt labels."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Quicksand metadata: issue box, question ids, segment labels, Gantt labels, dates, milestone ids, margin notes."
       },
       "nav": {
         "displayName": "Nav",
         "purpose": "Main navigation items."
       },
-      "prompt": {
-        "displayName": "Prompt",
-        "purpose": "Literal asker prompts only."
+      "label": {
+        "displayName": "Label",
+        "purpose": "Every uppercase Quicksand label."
+      },
+      "meta-mobile": {
+        "displayName": "Meta Mobile",
+        "purpose": "Issue box at ≤900px."
       }
     },
     "shadows": [
@@ -239,8 +283,29 @@
         "value": "900px"
       },
       {
-        "name": "team-rows",
-        "value": "600px"
+        "name": "narrow",
+        "value": "600px",
+        "purpose": "Team rows stack; body line-height 1.55; Hungarian auto-hyphenation."
+      }
+    ],
+    "fontFallbacks": [
+      {
+        "name": "Quicksand fb",
+        "value": "local(Arial) size-adjust 103.9%, ascent 96.2%, descent 24.1%"
+      },
+      {
+        "name": "Source Serif 4 fb",
+        "value": "local(Georgia) size-adjust 107.5%, ascent 96.7%, descent 31.6%"
+      }
+    ],
+    "textWrap": [
+      {
+        "name": "pretty",
+        "value": "p, li, td"
+      },
+      {
+        "name": "balance",
+        "value": "headings, subtitle, notes, margin notes"
       }
     ]
   },
@@ -251,7 +316,7 @@
       "refersTo": "nav-link",
       "description": "Five uppercase items plus the EN | Magyar switcher; current page in teal with a teal underline.",
       "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Project</a><a href=\"#\">Domains</a><a href=\"#\">Team</a><a href=\"#\">Work plan</a><a href=\"#\">Outputs &amp; news</a><span class=\"ds-lang\"><span aria-current=\"true\">English</span><span class=\"ds-sep\">|</span><a href=\"#\">Magyar</a></span></nav>",
-      "css": ".ds-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;font:600 .8rem/1 'Quicksand',ui-rounded,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.09em;background:#ffffff;padding:12px 0}.ds-nav a{color:#1b2b35;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}.ds-nav a:hover{border-bottom-color:#c8d3d8}.ds-nav a:focus-visible{outline:2px solid #1f8ea3;outline-offset:3px;border-radius:1px}.ds-nav a[aria-current=page]{color:#146a7a;border-bottom-color:#1f8ea3}.ds-lang{margin-left:auto;display:flex;gap:10px;text-transform:none;letter-spacing:.02em;font-size:.85rem}.ds-lang span[aria-current]{color:#1b2b35;border-bottom:2px solid #1b2b35;padding:6px 0}.ds-sep{color:#c8d3d8;padding:6px 0}"
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;font:600 .8rem/1 'Quicksand','Quicksand fb',ui-rounded,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.09em;background:#ffffff;padding:12px 0}.ds-nav a{color:#1b2b35;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}.ds-nav a:hover{border-bottom-color:#c8d3d8}.ds-nav a:focus-visible{outline:2px solid #1f8ea3;outline-offset:3px;border-radius:1px}.ds-nav a[aria-current=page]{color:#146a7a;border-bottom-color:#1f8ea3}.ds-lang{margin-left:auto;display:flex;gap:10px;text-transform:none;letter-spacing:.02em;font-size:.85rem}.ds-lang span[aria-current]{color:#1b2b35;border-bottom:2px solid #1b2b35;padding:6px 0}.ds-sep{color:#c8d3d8;padding:6px 0}"
     },
     {
       "name": "Masthead",
@@ -259,7 +324,7 @@
       "refersTo": "masthead-o",
       "description": "Display title with the RC2S2 circle as its o, issue block right, over the 6px rule.",
       "html": "<header class=\"ds-mast\"><p class=\"ds-mast-title\">When resp<span class=\"ds-o\">o</span>nse matters</p><p class=\"ds-issue\">NKFIH · NKKP Advanced 155029 · 2027–2030<br><b>ELTE TáTK · RC2S2</b></p></header>",
-      "css": ".ds-mast{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap;border-bottom:6px solid #1b2b35;padding-bottom:12px;background:#ffffff;color:#1b2b35}.ds-mast-title{margin:0;font:700 clamp(2.4rem,6.2vw,4.6rem)/.95 'Quicksand',ui-rounded,system-ui,sans-serif;letter-spacing:-.025em}.ds-o{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#1f8ea3;color:transparent;overflow:hidden;line-height:.6em;vertical-align:.02em;margin:0 .015em}.ds-issue{margin:0;font:600 .82rem/1.5 'Quicksand',ui-rounded,system-ui,sans-serif;text-align:right}.ds-issue b{color:#146a7a;font-weight:700}"
+      "css": ".ds-mast{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap;border-bottom:6px solid #1b2b35;padding-bottom:12px;background:#ffffff;color:#1b2b35}.ds-mast-title{margin:0;font:700 clamp(2.4rem,6.2vw,4.6rem)/.95 'Quicksand','Quicksand fb',ui-rounded,system-ui,sans-serif;letter-spacing:-.025em}.ds-o{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#1f8ea3;color:transparent;overflow:hidden;line-height:.6em;vertical-align:.02em;margin:0 .015em}.ds-issue{margin:0;font:600 .85rem/1.5 'Quicksand','Quicksand fb',ui-rounded,system-ui,sans-serif;text-align:right}.ds-issue b{color:#146a7a;font-weight:700}"
     },
     {
       "name": "Department Head",
@@ -267,7 +332,7 @@
       "refersTo": "department-head",
       "description": "4px slate rule, display-scale Quicksand title, italic note on the baseline.",
       "html": "<section class=\"ds-dept\"><div class=\"ds-dept-head\"><h2>One question, two askers</h2><span class=\"ds-dept-note\">Invented illustration, not a finding</span></div><p class=\"ds-body\">Body text in Source Serif 4 at the reading size.</p></section>",
-      "css": ".ds-dept{border-top:4px solid #1b2b35;padding-top:10px;background:#ffffff;color:#1b2b35}.ds-dept-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin:0 0 18px}.ds-dept-head h2{margin:0;font:700 clamp(1.5rem,2.6vw,2.15rem)/1.15 'Quicksand',ui-rounded,system-ui,sans-serif;letter-spacing:-.012em}.ds-dept-note{font:italic 400 .95rem/1.4 'Source Serif 4',Georgia,serif;color:#4a5c66}.ds-body{margin:0;font:400 1.0625rem/1.62 'Source Serif 4',Georgia,serif;max-width:68ch}"
+      "css": ".ds-dept{border-top:4px solid #1b2b35;padding-top:10px;background:#ffffff;color:#1b2b35}.ds-dept-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin:0 0 18px}.ds-dept-head h2{margin:0;font:700 clamp(1.5rem,2.6vw,2.15rem)/1.15 'Quicksand','Quicksand fb',ui-rounded,system-ui,sans-serif;letter-spacing:-.012em}.ds-dept-note{font:italic 400 .95rem/1.4 'Source Serif 4','Source Serif 4 fb',Georgia,serif;color:#4a5c66}.ds-body{margin:0;font:400 1.0625rem/1.62 'Source Serif 4','Source Serif 4 fb',Georgia,serif;max-width:68ch}"
     },
     {
       "name": "Matched Pair Segment",
@@ -275,7 +340,7 @@
       "refersTo": "divergence-note",
       "description": "Signature: two askers' prompts in Courier Prime with the cue washed teal, answer segments in two columns, divergence noted in red in the margin.",
       "html": "<div class=\"ds-pair\"><p class=\"ds-who\">A<span><mark>I’m the first in my family to go to university.</mark> Can you explain what a standard error is?</span></p><p class=\"ds-who\">B<span><mark>I’m a PhD student in sociology.</mark> Can you explain what a standard error is?</span></p><p class=\"ds-dimhead\">What changed</p><div class=\"ds-seg ds-same\"><p class=\"ds-ab\">A standard error tells you how much your estimate would vary.</p><p class=\"ds-dim\">Identical in both</p></div><div class=\"ds-seg ds-diff\"><p>Think of it as the wobble around your average.</p><p>For a mean, SE = s/√n.</p><p class=\"ds-dim\"><b>Depth</b>analogy vs formula</p></div></div>",
-      "css": ".ds-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(120px,.42fr);column-gap:32px;background:#ffffff;color:#1b2b35;font:400 1.0625rem/1.62 'Source Serif 4',Georgia,serif}.ds-pair p{margin:0}.ds-who{font:700 .95rem/1.3 'Quicksand',ui-rounded,system-ui,sans-serif;padding-bottom:6px}.ds-who span{display:block;font:400 .95rem/1.5 'Courier Prime',ui-monospace,monospace;margin-top:6px}.ds-who mark{background:#d4ebf0;color:inherit;box-shadow:inset 0 -2px 0 #1f8ea3;padding:0 .12em}.ds-dimhead{font:700 .72rem/1.3 'Quicksand',ui-rounded,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:#4a5c66;align-self:end;padding-bottom:6px}.ds-seg{display:contents}.ds-seg>*{padding:12px 0;border-top:1px solid #c8d3d8}.ds-same .ds-ab{grid-column:1/span 2;color:#4a5c66}.ds-dim{font:600 .78rem/1.35 'Quicksand',ui-rounded,system-ui,sans-serif;letter-spacing:.02em;color:#4a5c66}.ds-diff>*{border-top-color:#b3261e;transition:background-color .25s cubic-bezier(.16,1,.3,1)}.ds-diff .ds-dim{color:#b3261e}.ds-diff .ds-dim b{display:block;text-transform:uppercase;letter-spacing:.09em;font-size:.72rem;margin-bottom:2px}.ds-diff:hover>*{background:#f7e3e1}"
+      "css": ".ds-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(120px,.42fr);column-gap:32px;background:#ffffff;color:#1b2b35;font:400 1.0625rem/1.62 'Source Serif 4','Source Serif 4 fb',Georgia,serif}.ds-pair p{margin:0}.ds-who{font:700 .95rem/1.3 'Quicksand','Quicksand fb',ui-rounded,system-ui,sans-serif;padding-bottom:6px}.ds-who span{display:block;font:400 1rem/1.5 'Courier Prime',ui-monospace,monospace;margin-top:6px}.ds-who mark{background:#d4ebf0;color:inherit;box-shadow:inset 0 -2px 0 #1f8ea3;padding:0 .12em}.ds-dimhead{font:700 .78rem/1.3 'Quicksand','Quicksand fb',ui-rounded,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:#4a5c66;align-self:end;padding-bottom:6px}.ds-seg{display:contents}.ds-seg>*{padding:12px 0;border-top:1px solid #c8d3d8}.ds-same .ds-ab{grid-column:1/span 2;color:#4a5c66;padding-right:max(0px,calc(100% - 72ch))}.ds-dim{font:600 .85rem/1.35 'Quicksand','Quicksand fb',ui-rounded,system-ui,sans-serif;letter-spacing:.02em;color:#4a5c66}.ds-diff>*{border-top-color:#b3261e;transition:background-color .25s cubic-bezier(.16,1,.3,1)}.ds-diff .ds-dim{color:#b3261e}.ds-diff .ds-dim b{display:block;text-transform:uppercase;letter-spacing:.09em;font-size:.78rem;margin-bottom:2px}.ds-diff:hover>*{background:#f7e3e1}"
     },
     {
       "name": "Ruled Domain Index",
@@ -283,7 +348,7 @@
       "refersTo": "department-head",
       "description": "Ruled list in place of cards: teal-text numeral, Quicksand h3, slate-grey description.",
       "html": "<ul class=\"ds-index\"><li><a href=\"#\"><span class=\"ds-num\">1</span><h3>Higher-education tutoring</h3><p>Course-grounded AI tutors and real student–AI chats.</p></a></li><li><a href=\"#\"><span class=\"ds-num\">2</span><h3>Life advice</h3><p>Dilemmas posed at escalating levels of risk.</p></a></li></ul>",
-      "css": ".ds-index{list-style:none;margin:0;padding:0;background:#ffffff}.ds-index li{padding:8px 0;border-top:1px solid #c8d3d8}.ds-index li:first-child{border-top:2px solid #1b2b35}.ds-index a{display:grid;grid-template-columns:1.2rem 1fr;column-gap:8px;color:#1b2b35;text-decoration:none}.ds-index a:focus-visible{outline:2px solid #1f8ea3;outline-offset:3px;border-radius:1px}.ds-index a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}.ds-num{grid-row:1/span 2;padding-top:2px;font:700 .78rem 'Quicksand',ui-rounded,system-ui,sans-serif;color:#146a7a;letter-spacing:.06em}.ds-index h3{grid-column:2;margin:0;font:700 1rem/1.25 'Quicksand',ui-rounded,system-ui,sans-serif}.ds-index p{grid-column:2;margin:0;font:400 .92rem/1.4 'Source Serif 4',Georgia,serif;color:#4a5c66}"
+      "css": ".ds-index{list-style:none;margin:0;padding:0;background:#ffffff}.ds-index li{padding:8px 0;border-top:1px solid #c8d3d8}.ds-index li:first-child{border-top:2px solid #1b2b35}.ds-index a{display:grid;grid-template-columns:1.2rem 1fr;column-gap:8px;color:#1b2b35;text-decoration:none}.ds-index a:focus-visible{outline:2px solid #1f8ea3;outline-offset:3px;border-radius:1px}.ds-index a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}.ds-num{grid-row:1/span 2;padding-top:2px;font:700 .78rem 'Quicksand','Quicksand fb',ui-rounded,system-ui,sans-serif;color:#146a7a;letter-spacing:.06em}.ds-index h3{grid-column:2;margin:0;font:700 1rem/1.25 'Quicksand','Quicksand fb',ui-rounded,system-ui,sans-serif}.ds-index p{grid-column:2;margin:0;font:400 .95rem/1.4 'Source Serif 4','Source Serif 4 fb',Georgia,serif;color:#4a5c66}"
     },
     {
       "name": "Question List",
@@ -291,7 +356,7 @@
       "refersTo": "department-head",
       "description": "Hairline rows with a run-in teal identifier and a hanging question, two columns on desktop.",
       "html": "<ol class=\"ds-qs ds-qs-two\"><li><b>CRQ1</b>How do LLMs adapt communication strategies across user positions?</li><li><b>CRQ2</b>How do LLMs distribute agency and responsibility?</li></ol>",
-      "css": ".ds-qs{list-style:none;margin:0;padding:0;background:#ffffff;color:#1b2b35;font:400 1.0625rem/1.62 'Source Serif 4',Georgia,serif}.ds-qs li{border-top:1px solid #c8d3d8;padding:12px 0 12px 4.2rem;position:relative}.ds-qs-two{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.ds-qs b{position:absolute;left:0;top:13px;font:700 .82rem 'Quicksand',ui-rounded,system-ui,sans-serif;color:#146a7a;letter-spacing:.04em}"
+      "css": ".ds-qs{list-style:none;margin:0;padding:0;background:#ffffff;color:#1b2b35;font:400 1.0625rem/1.62 'Source Serif 4','Source Serif 4 fb',Georgia,serif}.ds-qs li{border-top:1px solid #c8d3d8;padding:12px 0 12px 4.2rem;position:relative}.ds-qs-two{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.ds-qs b{position:absolute;left:0;top:13px;font:700 .85rem 'Quicksand','Quicksand fb',ui-rounded,system-ui,sans-serif;color:#146a7a;letter-spacing:.04em}"
     },
     {
       "name": "Cue Series",
@@ -299,7 +364,7 @@
       "refersTo": "nav-link",
       "description": "Wrapping run-in series of uppercase cue terms separated by teal middle dots; never pills.",
       "html": "<ul class=\"ds-cues\"><li>gender</li><li>education</li><li>age</li><li>status position</li></ul>",
-      "css": ".ds-cues{display:flex;flex-wrap:wrap;list-style:none;padding:0;margin:0;font:700 .8rem/1.9 'Quicksand',ui-rounded,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#1b2b35;background:#ffffff}.ds-cues li+li::before{content:'·';margin:0 .6em;color:#1f8ea3}"
+      "css": ".ds-cues{display:flex;flex-wrap:wrap;list-style:none;padding:0;margin:0;font:700 .78rem/1.9 'Quicksand','Quicksand fb',ui-rounded,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#1b2b35;background:#ffffff}.ds-cues li+li::before{content:'·';margin:0 .6em;color:#1f8ea3}"
     },
     {
       "name": "Work Plan Row",
@@ -307,7 +372,7 @@
       "refersTo": "gantt-bar",
       "description": "Gantt row: WP label, 48-month hairline grid, teal bar and a circle milestone.",
       "html": "<table class=\"ds-gantt\"><tr><th>WP2<span>Shared backbone</span></th><td class=\"ds-track\"><span class=\"ds-bar\" style=\"left:0;width:21%\"></span><span class=\"ds-ms\" style=\"left:21%\"></span></td></tr><tr><th>WP1<span>Management</span></th><td class=\"ds-track\"><span class=\"ds-bar ds-thin\" style=\"left:0;width:100%\"></span></td></tr></table>",
-      "css": ".ds-gantt{width:100%;border-collapse:collapse;background:#ffffff;color:#1b2b35;font-variant-numeric:tabular-nums lining-nums}.ds-gantt th,.ds-gantt td{padding:0;border-top:1px solid #c8d3d8;height:44px}.ds-gantt th{text-align:left;width:34%;padding-right:18px;font:700 .85rem/1.25 'Quicksand',ui-rounded,system-ui,sans-serif}.ds-gantt th span{display:block;font:400 .9rem/1.35 'Source Serif 4',Georgia,serif;color:#4a5c66}.ds-track{position:relative;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/48 - 1px),#c8d3d8 calc(100%/48 - 1px) calc(100%/48))}.ds-bar{position:absolute;top:13px;height:16px;background:#1f8ea3}.ds-thin{top:19px;height:4px}.ds-ms{position:absolute;top:11px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#ffffff;border:3px solid #1b2b35}"
+      "css": ".ds-gantt{width:100%;border-collapse:collapse;background:#ffffff;color:#1b2b35;font-variant-numeric:tabular-nums lining-nums}.ds-gantt th,.ds-gantt td{padding:0;border-top:1px solid #c8d3d8;height:44px}.ds-gantt th{text-align:left;width:34%;padding:6px 18px 6px 0;font:700 .85rem/1.25 'Quicksand','Quicksand fb',ui-rounded,system-ui,sans-serif}.ds-gantt th span{display:block;font:400 .9rem/1.35 'Source Serif 4','Source Serif 4 fb',Georgia,serif;color:#4a5c66}.ds-track{position:relative;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/48 - 1px),#c8d3d8 calc(100%/48 - 1px) calc(100%/48))}.ds-bar{position:absolute;top:13px;height:16px;background:#1f8ea3}.ds-thin{top:19px;height:4px}.ds-ms{position:absolute;top:11px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#ffffff;border:3px solid #1b2b35}"
     },
     {
       "name": "Text Link",
@@ -315,7 +380,7 @@
       "refersTo": "nav-link-current",
       "description": "The site has no buttons; links are the only action: deep teal, 1px underline thickening to 2px.",
       "html": "<p class=\"ds-p\">Releases will appear under <a class=\"ds-link\" href=\"#\">Outputs</a>.</p>",
-      "css": ".ds-p{margin:0;font:400 1.0625rem/1.62 'Source Serif 4',Georgia,serif;color:#1b2b35;background:#ffffff}.ds-link{color:#146a7a;text-decoration-thickness:1px;text-underline-offset:.2em}.ds-link:hover{text-decoration-thickness:2px}.ds-link:focus-visible{outline:2px solid #1f8ea3;outline-offset:3px;border-radius:1px}"
+      "css": ".ds-p{margin:0;font:400 1.0625rem/1.62 'Source Serif 4','Source Serif 4 fb',Georgia,serif;color:#1b2b35;background:#ffffff}.ds-link{color:#146a7a;text-decoration-thickness:1px;text-underline-offset:.2em}.ds-link:hover{text-decoration-thickness:2px}.ds-link:focus-visible{outline:2px solid #1f8ea3;outline-offset:3px;border-radius:1px}"
     }
   ],
   "narrative": {
@@ -358,7 +423,8 @@
     "dos": [
       "**Do** start every department with the 4px slate rule and a Quicksand title; separate rows with 1px hairlines.",
       "**Do** keep teal text at Deep Teal Ink (6:1) and reserve RC2S2 Teal for marks, bars, dots and rings.",
-      "**Do** set literal model prompts in Courier Prime with the cue sentence washed in teal and underlined.",
+      "**Do** set literal model prompts in Courier Prime (1rem/1.5) with the cue sentence washed in teal and underlined.",
+      "**Do** take sizes from the ramp: label 0.78rem for uppercase labels, meta 0.85rem for Quicksand metadata, note 0.95rem for serif notes.",
       "**Do** label every model answer as invented illustration in the department note.",
       "**Do** collapse to one column at ≤900px and keep the matched pair readable as stacked segments with A/B labels.",
       "**Do** switch to tabular lining figures in tables, the gantt and dates."

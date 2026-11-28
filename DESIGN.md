@@ -13,61 +13,119 @@ colors:
   hairline: "#c8d3d8"
 typography:
   display:
-    fontFamily: "Quicksand, ui-rounded, system-ui, sans-serif"
+    fontFamily: "Quicksand, Quicksand fb, ui-rounded, system-ui, sans-serif"
     fontSize: "clamp(2.4rem, 6.2vw, 4.6rem)"
     fontWeight: 700
     lineHeight: 0.95
     letterSpacing: "-0.025em"
+  display-mobile:
+    fontFamily: "Quicksand, Quicksand fb, ui-rounded, system-ui, sans-serif"
+    fontSize: "2.15rem"
+    fontWeight: 700
+    lineHeight: 0.95
+    letterSpacing: "-0.025em"
   headline:
-    fontFamily: "Quicksand, ui-rounded, system-ui, sans-serif"
+    fontFamily: "Quicksand, Quicksand fb, ui-rounded, system-ui, sans-serif"
     fontSize: "clamp(2rem, 4.2vw, 3rem)"
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: "-0.015em"
+  headline-mobile:
+    fontFamily: "Quicksand, Quicksand fb, ui-rounded, system-ui, sans-serif"
+    fontSize: "1.85rem"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-0.015em"
   dek:
-    fontFamily: "Source Serif 4, Georgia, serif"
+    fontFamily: "Source Serif 4, Source Serif 4 fb, Georgia, serif"
     fontSize: "clamp(1.35rem, 2.4vw, 1.85rem)"
     fontWeight: 600
     lineHeight: 1.3
+  dek-mobile:
+    fontFamily: "Source Serif 4, Source Serif 4 fb, Georgia, serif"
+    fontSize: "1.45rem"
+    fontWeight: 600
+    lineHeight: 1.3
   title:
-    fontFamily: "Quicksand, ui-rounded, system-ui, sans-serif"
+    fontFamily: "Quicksand, Quicksand fb, ui-rounded, system-ui, sans-serif"
     fontSize: "clamp(1.5rem, 2.6vw, 2.15rem)"
     fontWeight: 700
     lineHeight: 1.15
     letterSpacing: "-0.012em"
   title-sm:
-    fontFamily: "Quicksand, ui-rounded, system-ui, sans-serif"
+    fontFamily: "Quicksand, Quicksand fb, ui-rounded, system-ui, sans-serif"
     fontSize: "1.3rem"
     fontWeight: 700
     lineHeight: 1.25
     letterSpacing: "-0.005em"
+  name:
+    fontFamily: "Quicksand, Quicksand fb, ui-rounded, system-ui, sans-serif"
+    fontSize: "1.05rem"
+    fontWeight: 700
+    lineHeight: 1.3
+  name-mobile:
+    fontFamily: "Quicksand, Quicksand fb, ui-rounded, system-ui, sans-serif"
+    fontSize: "1.1rem"
+    fontWeight: 700
+    lineHeight: 1.3
+  index-title:
+    fontFamily: "Quicksand, Quicksand fb, ui-rounded, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 700
+    lineHeight: 1.25
+  lead:
+    fontFamily: "Source Serif 4, Source Serif 4 fb, Georgia, serif"
+    fontSize: "1.15rem"
+    fontWeight: 400
+    lineHeight: 1.6
   body:
-    fontFamily: "Source Serif 4, Georgia, serif"
+    fontFamily: "Source Serif 4, Source Serif 4 fb, Georgia, serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.62
     fontFeature: "\"onum\", \"pnum\""
+  prompt:
+    fontFamily: "Courier Prime, ui-monospace, monospace"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  subtitle:
+    fontFamily: "Source Serif 4, Source Serif 4 fb, Georgia, serif"
+    fontSize: "clamp(1rem, 1.6vw, 1.2rem)"
+    fontWeight: 400
+    lineHeight: 1.4
   note:
-    fontFamily: "Source Serif 4, Georgia, serif"
+    fontFamily: "Source Serif 4, Source Serif 4 fb, Georgia, serif"
     fontSize: "0.95rem"
     fontWeight: 400
     lineHeight: 1.45
-  label:
-    fontFamily: "Quicksand, ui-rounded, system-ui, sans-serif"
-    fontSize: "0.72rem"
-    fontWeight: 700
+  gantt-desc:
+    fontFamily: "Source Serif 4, Source Serif 4 fb, Georgia, serif"
+    fontSize: "0.9rem"
+    fontWeight: 400
+    lineHeight: 1.35
+  meta:
+    fontFamily: "Quicksand, Quicksand fb, ui-rounded, system-ui, sans-serif"
+    fontSize: "0.85rem"
+    fontWeight: 600
     lineHeight: 1.3
-    letterSpacing: "0.09em"
+    letterSpacing: "0.04em"
   nav:
-    fontFamily: "Quicksand, ui-rounded, system-ui, sans-serif"
+    fontFamily: "Quicksand, Quicksand fb, ui-rounded, system-ui, sans-serif"
     fontSize: "0.8rem"
     fontWeight: 600
     lineHeight: 1
     letterSpacing: "0.09em"
-  prompt:
-    fontFamily: "Courier Prime, ui-monospace, monospace"
-    fontSize: "0.95rem"
-    fontWeight: 400
+  label:
+    fontFamily: "Quicksand, Quicksand fb, ui-rounded, system-ui, sans-serif"
+    fontSize: "0.78rem"
+    fontWeight: 700
+    lineHeight: 1.3
+    letterSpacing: "0.09em"
+  meta-mobile:
+    fontFamily: "Quicksand, Quicksand fb, ui-rounded, system-ui, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 600
     lineHeight: 1.5
 rounded:
   none: "0px"
@@ -167,23 +225,29 @@ A two-colour print palette: slate ink on white with a single teal spot, plus a r
 
 ## Typography
 
-**Display Font:** Quicksand (with ui-rounded, system-ui), self-hosted, variable 300–700
-**Body Font:** Source Serif 4 (with Georgia), self-hosted, roman and italic
+**Display Font:** Quicksand (with the metric-matched "Quicksand fb", then ui-rounded, system-ui), self-hosted, variable 300–700
+**Body Font:** Source Serif 4 (with the metric-matched "Source Serif 4 fb", then Georgia), self-hosted, roman and italic; Hungarian pages also preload the latin-ext subsets
 **Label/Mono Font:** Courier Prime (with ui-monospace), self-hosted, 400 only
 
 **Character:** a soft, round geometric display face set heavy and tight against a sober book serif with old-style figures; the typewriter appears only where the page quotes what a user typed to a model.
 
 ### Hierarchy
-- **Display** (700, clamp(2.4rem, 6.2vw, 4.6rem), 0.95): the masthead title only, with the teal circle as its "o". 2.15rem at ≤900px.
-- **Headline** (700, clamp(2rem, 4.2vw, 3rem), 1.1): the page title (h1) of every section page. 2rem at ≤900px.
-- **Dek** (Source Serif 4 600, clamp(1.35rem, 2.4vw, 1.85rem), 1.3): the home page's one-sentence thesis, which is its h1; balanced, max 34em. 1.45rem at ≤900px.
+- **Display** (700, clamp(2.4rem, 6.2vw, 4.6rem), 0.95): the masthead title only, with the teal circle as its "o". Display-mobile (2.15rem) at ≤900px.
+- **Headline** (700, clamp(2rem, 4.2vw, 3rem), 1.1): the page title (h1) of every section page. Headline-mobile (1.85rem) at ≤900px.
+- **Dek** (Source Serif 4 600, clamp(1.35rem, 2.4vw, 1.85rem), 1.3): the home page's one-sentence thesis, which is its h1; balanced, max 34em. Dek-mobile (1.45rem) at ≤900px.
 - **Title** (700, clamp(1.5rem, 2.6vw, 2.15rem), 1.15): department heads (h2), at display scale beside an italic department note.
-- **Title-sm** (700, 1.3rem, 1.25): h3 inside departments; 1rem in the compact domain index.
-- **Body** (400, 1.0625rem, 1.62): all reading text, old-style proportional figures, held to a 68ch measure where the column is free. Domain descriptions run larger (1.15rem/1.6).
-- **Note** (Source Serif 4 italic, 0.95rem, 1.4–1.45): masthead subtitle, department notes, the pair's footnote, the work plan's "now" line.
-- **Label** (Quicksand 700, 0.72–0.86rem, 0.09em, uppercase): table and column heads, footer section labels, the domain-index head, the divergence dimension name, run-in "Status".
-- **Nav** (Quicksand 600, 0.8rem, 0.09em, uppercase): the main navigation; the language switcher drops case and tracking.
-- **Prompt** (Courier Prime 400, 0.95rem, 1.5): the literal text an asker sends a model.
+- **Title-sm** (700, 1.3rem, 1.25): h3 inside departments; index-title (1rem) in the compact domain index.
+- **Name** (700, 1.05rem, 1.3): the first column of the team table; name-mobile (1.1rem) when rows stack at ≤600px.
+- **Lead** (Source Serif 4 400, 1.15rem, 1.6): section-page intro paragraphs and domain descriptions, at the reading measure.
+- **Body** (400, 1.0625rem, 1.62): all reading text, old-style proportional figures, held to a 68ch measure where the column is free. Line-height drops to 1.55 for body and domain text at ≤600px.
+- **Prompt** (Courier Prime 400, 1rem, 1.5): the literal text an asker sends a model.
+- **Subtitle** (Source Serif 4 italic, clamp(1rem, 1.6vw, 1.2rem), 1.4): the masthead subtitle; 0.95rem at ≤900px.
+- **Note** (Source Serif 4, 0.95rem, 1.4–1.5): the serif note step: italic department notes, the pair's footnote, the work plan's "now" line, plus roman domain-index blurbs, the status line and the footer. Gantt descriptions sit a step below (0.9rem, 1.35).
+- **Meta** (Quicksand 600–700, 0.85rem): metadata: the issue box, CRQ/DRQ identifiers, segment A/B labels, Gantt WP labels, slot dates, news dates, milestone ids, pair margin notes, the language switcher. Meta-mobile (0.75rem) for the issue box at ≤900px.
+- **Nav** (Quicksand 600, 0.8rem, 0.09em, uppercase): the main navigation.
+- **Label** (Quicksand 700, 0.78rem, 0.06–0.09em, uppercase): every uppercase label: table and column heads, footer section labels, the domain-index head, the divergence dimension name, run-in "Status", the cue series, year ticks, domain numerals.
+
+The display and reading faces fall back to metric-matched local faces ("Quicksand fb" on Arial at 103.9%, "Source Serif 4 fb" on Georgia at 107.5%) so swapping in the webfont does not reflow. Paragraphs, list items and cells wrap with `pretty`; headings, the subtitle and notes wrap with `balance`. On Hungarian pages at ≤600px reading text hyphenates automatically, and the generator binds articles (a, az) and "hónap" with no-break spaces; a no-wrap utility keeps compounds such as "X–MI" together.
 
 ### Named Rules
 **The Typewriter Is Testimony Rule.** Courier Prime sets only literal model input (the asker prompts). Never headings, code-ish labels, dates or decoration.
@@ -194,11 +258,11 @@ A two-colour print palette: slate ink on white with a single teal spot, plus a r
 
 A single full-width page between fluid gutters (clamp(16px, 5vw, 80px)), with grid columns separated by a fluid column gap (clamp(24px, 4vw, 56px)). The masthead row places the title left and the issue block right on a shared baseline over the 6px rule; the nav follows as one wrapped line with the language switcher pushed to the far right.
 
-The home opening is a 1.55fr : 1fr grid: thesis and status line left, the compact ruled domain index right, then the matched pair spanning both. The pair is three columns: asker A, asker B, and a narrow margin (minmax(150px, 0.42fr)) for "What changed". Body departments use an even two-column grid. Research question lists (home CRQs, domain DRQs) run in two columns; output slots run in a three-column grid. A domain department is its text at the reading measure, then a "Research questions" h3, then the two-column question list. Section pages open with the page title and an intro paragraph at the measure, 14px below.
+The home opening is a 1.55fr : 1fr grid: thesis and status line left, the compact ruled domain index right, then the matched pair spanning both. The pair is three columns: asker A, asker B, and a narrow margin (minmax(150px, 0.42fr)) for "What changed". The identical-in-both row spans both answer columns but its text stops at 72ch (padding, so the rule still runs full width); the pair foot, footer paragraphs and news text cap at 68ch. The team table uses a fixed layout of 22 / 28 / 50%. Body departments use an even two-column grid. Research question lists (home CRQs, domain DRQs) run in two columns; output slots run in a three-column grid. A domain department is its text at the reading measure, then a "Research questions" h3, then the two-column question list. Section pages open with the page title and an intro paragraph at the measure, 14px below.
 
 Every department starts with clamp(36px, 5vw, 56px) of space, a 4px rule and 10px to its head; rows inside are 12–14px top and bottom over a hairline. The footer sits clamp(56px, 7vw, 96px) below under a 6px rule.
 
-At ≤900px every grid collapses to one column; the pair restacks into per-segment blocks with inline A/B labels, the dimension note first, and the asker prompts move into a ruled list above. At ≤600px team rows stack: name, italic position, then role.
+At ≤900px every grid collapses to one column and the type steps to its mobile sizes; the pair restacks into per-segment blocks with inline A/B labels, the dimension note first, and the asker prompts move into a ruled list above. At ≤600px team rows stack: name, italic position, then role.
 
 ## Elevation & Depth
 
@@ -235,7 +299,7 @@ Square corners throughout: rules, bars, tables and highlights are cut flat. The 
 - **Style:** hairline rows with the identifier (CRQ1, DRQ1.1) set run-in at the left in teal-text Quicksand, the question hanging at 4.2rem. Two columns on desktop, one at ≤900px.
 
 ### Cue Series
-- **Style:** a wrapping run-in series of uppercase Quicksand terms (700, 0.8rem, 0.08em) separated by teal middle dots. No pills, no chip fills or borders.
+- **Style:** a wrapping run-in series of uppercase Quicksand terms (label step, 0.08em) separated by teal middle dots. No pills, no chip fills or borders.
 
 ### Tables (team, milestones)
 - **Style:** full width, collapsed, hairline rows, label-type column heads with no rule, first column in bold Quicksand. Team positions in slate grey.
@@ -255,7 +319,8 @@ Square corners throughout: rules, bars, tables and highlights are cut flat. The 
 ### Do:
 - **Do** start every department with the 4px slate rule and a Quicksand title; separate rows with 1px hairlines.
 - **Do** keep teal text at Deep Teal Ink (6:1) and reserve RC2S2 Teal for marks, bars, dots and rings.
-- **Do** set literal model prompts in Courier Prime with the cue sentence washed in teal and underlined.
+- **Do** set literal model prompts in Courier Prime (1rem/1.5) with the cue sentence washed in teal and underlined.
+- **Do** take sizes from the ramp: label 0.78rem for uppercase labels, meta 0.85rem for Quicksand metadata, note 0.95rem for serif notes.
 - **Do** label every model answer as invented illustration in the department note.
 - **Do** collapse to one column at ≤900px and keep the matched pair readable as stacked segments with A/B labels.
 - **Do** switch to tabular lining figures in tables, the gantt and dates.

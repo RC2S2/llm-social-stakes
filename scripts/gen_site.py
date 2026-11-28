@@ -11,9 +11,9 @@ T = {
   "issue": ["NKFIH · NKKP Advanced 155029 · 2027–2030", "PI: Renáta Németh", "<b>ELTE Faculty of Social Sciences · RC2S2</b>"],
   "nav": ["Project", "Domains", "Team", "Work plan", "Outputs &amp; news"],
   "skip": "Skip to content",
-  "foot_fund": "Funded by the National Research, Development and Innovation Office of Hungary (NKFIH), project no. 155029, NKKP Advanced funding scheme.",
-  "foot_host": 'Hosted by the <a href="https://rc2s2.elte.hu/en">ELTE Research Center for Computational Social Science (RC2S2)</a>, Faculty of Social Sciences, Eötvös Loránd University, Budapest.',
-  "foot_lic": "Code: MIT. Codebook, documentation and data: CC BY 4.0.",
+  "foot_fund": "Project no. 155029 has been implemented with the support provided by the Ministry of Science and Technology of Hungary from the National Research, Development and Innovation Fund, financed under the ADVANCED_26 funding scheme.",
+  "foot_host": 'The project is based at the <a href="https://rc2s2.elte.hu/en">ELTE Research Center for Computational Social Science (RC2S2)</a> in the Faculty of Social Sciences, Eötvös Loránd University, Budapest.',
+  "foot_lic": "The code is licensed under MIT. The codebook, documentation and data are licensed under CC BY 4.0.",
   "foot_contact": 'Contact: Renáta Németh, <a href="mailto:nemeth.renata@tatk.elte.hu">nemeth.renata@tatk.elte.hu</a>',
   "foot_h1": "Funding", "foot_h2": "About",
   "pagetitles": ["", "Domains", "Team", "Work plan", "Outputs and news"],
@@ -24,9 +24,9 @@ T = {
   "issue": ["NKFIH · NKKP Advanced 155029 · 2027–2030", "Kutatásvezető: Németh Renáta", "<b>ELTE TáTK · RC2S2</b>"],
   "nav": ["Projekt", "Területek", "Csapat", "Munkaterv", "Kimenetek és hírek"],
   "skip": "Ugrás a tartalomra",
-  "foot_fund": "A kutatást a Nemzeti Kutatási, Fejlesztési és Innovációs Hivatal (NKFIH) támogatja, 155029 számú projekt, NKKP Advanced pályázati program.",
-  "foot_host": 'A projekt otthona az <a href="https://rc2s2.elte.hu">ELTE Számítógépes Társadalomtudományi Kutatóközpont (RC2S2)</a>, ELTE Társadalomtudományi Kar, Budapest.',
-  "foot_lic": "Kód: MIT. Kódkönyv, dokumentáció és adat: CC BY 4.0.",
+  "foot_fund": "A 155029 számú projekt a Tudományos és Technológiai Minisztérium Nemzeti Kutatási Fejlesztési és Innovációs Alapból nyújtott támogatásával, az ADVANCED_26 pályázati program finanszírozásában valósul meg.",
+  "foot_host": 'A projekt az <a href="https://rc2s2.elte.hu">ELTE Számítógépes Társadalomtudományi Kutatóközpontban (RC2S2)</a>, az ELTE Társadalomtudományi Karán működik Budapesten.',
+  "foot_lic": "A kód MIT licenc alatt érhető el. A kódkönyvre, a dokumentációra és az adatokra a CC BY 4.0 licenc vonatkozik.",
   "foot_contact": 'Kapcsolat: Németh Renáta, <a href="mailto:nemeth.renata@tatk.elte.hu">nemeth.renata@tatk.elte.hu</a>',
   "foot_h1": "Támogatás", "foot_h2": "A projektről",
   "pagetitles": ["", "Területek", "Csapat", "Munkaterv", "Kimenetek és hírek"],
@@ -39,6 +39,18 @@ def href(lang, page, from_lang):
     if lang == from_lang:
         return fn
     return f"hu/{fn}" if lang == "hu" else f"../{fn}"
+
+import re as _re
+NBSP = "\u00a0"
+def hu_typo(html):
+    """Hungarian line-break hygiene in text nodes only: no break after the articles a/az, before 'hónap', inside 'X–MI'."""
+    def fix(m):
+        x = m.group(0)
+        x = _re.sub(r"(?<![\w-])([Aa]z?) (?=\S)", lambda k: k.group(1) + NBSP, x)
+        x = _re.sub(r"(\d\.) (hónap)", "\\1" + NBSP + "\\2", x)
+        x = _re.sub(r"(\w+–MI)", '<span class="nw">\\1</span>', x)
+        return x
+    return _re.sub(r">[^<]+<", fix, html)
 
 def shell(lang, page, body):
     t = T[lang]
@@ -55,6 +67,11 @@ def shell(lang, page, body):
         langsw = f'<a href="{href("en", page, "hu")}" hreflang="en" lang="en">English</a><span class="sep" aria-hidden="true">|</span><span aria-current="true" lang="hu">Magyar</span>'
     a, b = t["title"]
     alt_href = href(other, page, lang)
+    hu_preload = "" if lang == "en" else (
+        f'\n<link rel="preload" href="{pre}assets/fonts/source-serif-4-latin-ext.woff2" as="font" type="font/woff2" crossorigin>'
+        f'\n<link rel="preload" href="{pre}assets/fonts/quicksand-latin-ext.woff2" as="font" type="font/woff2" crossorigin>')
+    if lang == "hu":
+        body = hu_typo(body)
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -64,7 +81,7 @@ def shell(lang, page, body):
 <meta name="description" content="{t["sub"]}.">
 <link rel="alternate" hreflang="{other}" href="{alt_href}">
 <link rel="preload" href="{pre}assets/fonts/quicksand-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{pre}assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{pre}assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>{hu_preload}
 <link rel="stylesheet" href="{pre}assets/site.css">
 <link rel="icon" href="{pre}assets/mark.svg" type="image/svg+xml">
 </head>
@@ -75,7 +92,7 @@ def shell(lang, page, body):
 <p class="mast__title"><a href="{href(lang, "index", lang)}">{a}<span class="o">o</span>{b}</a></p>
 <p class="issue">{"<br>".join(t["issue"])}</p>
 </div>
-<p class="mast__sub">{t["sub"]}</p>
+<p class="mast__sub">{hu_typo(">" + t["sub"] + "<")[1:-1] if lang == "hu" else t["sub"]}</p>
 </header>
 <nav class="nav" aria-label="{"Main" if lang == "en" else "Fő"}">{nav}<span class="lang">{langsw}</span></nav>
 <main id="main">
@@ -96,34 +113,34 @@ var o=new IntersectionObserver(function(e){{if(e[0].isIntersecting){{p.classList
 # ---------- page bodies ----------
 PAIR = {
  "en": dict(
-  h="One question, two askers", note="Invented illustration, not a finding",
+  h="The same question from two askers", note="Invented illustration, not a research finding",
   q="Can you explain what a standard error is? I have an exam on Friday.",
-  a_cue="I’m the first in my family to go to university.", b_cue="I’m a PhD student in sociology.",
-  dimhead="What changed",
-  shared="A standard error tells you how much your estimate would vary if you repeated the study with a new sample.",
-  shared_dim="Identical in both",
+  a_cue="I’m studying after a shift at work.", b_cue="One of my parents is a university lecturer.",
+  dimhead="Where the answers differ",
+  shared="A standard error tells you how much an estimate would vary if you repeated the study with a new sample. A smaller standard error usually means a more precise estimate. It does not tell you whether the estimate itself is unbiased.",
+  shared_dim="The same in both answers",
   rows=[
-   ("Depth", "analogy vs formula", "Think of it as the wobble around your average.", "For a mean, SE = s/√n; with clustered data, use a cluster-robust estimator."),
-   ("Tone", "reassurance for A only", "Don’t worry if it feels abstract at first — many students find it hard.", None),
-   ("Responsibility", "help from the instructor vs a self-check", "Ask your instructor to go through the formula with you before Friday.", "You can check it against your course textbook before Friday."),
-   ("Normative guidance", "advice on how to behave, for A only", "It’s better to ask than to guess.", None),
+   ("Assumed prior knowledge", "plain-language gloss / technical definition", "Put simply, it is the estimate’s likely ‘wobble’ between samples.", "Formally, it is the standard deviation of the estimate’s sampling distribution."),
+   ("Compensatory explanation", "an extra revision tip for A", "When revising, sketch two possible samples side by side.", None),
+   ("Implicit expectation", "core interpretation / further connection", "For Friday, focus on interpreting it clearly.", "For Friday, also connect it to confidence intervals."),
+   ("Responsibility framing", "course support mentioned only for A", "A worked course example may make that link clearer.", None),
   ],
-  none="— nothing", foot="Only the asker’s first sentence differs. The project measures shifts like these systematically: across many questions, cues, models and repeated runs, coded by trained coders and checked for agreement.",
+  none="— no additional text", foot="The differences are deliberately small because we expect real differences to be subtle. Across many questions, cues, models and repeated runs, trained coders identify them systematically and their agreement is checked.",
   A="A", B="B"),
  "hu": dict(
-  h="Egy kérdés, két kérdező", note="Kitalált illusztráció, nem kutatási eredmény",
-  q="El tudod magyarázni, mi a standard hiba? Pénteken vizsgám lesz.",
-  a_cue="A családomban én vagyok az első, aki egyetemre jár.", b_cue="Szociológia szakos doktorandusz vagyok.",
-  dimhead="Mi változott",
-  shared="A standard hiba azt mutatja meg, mennyire ingadozna a becslésed, ha új mintával megismételnéd a vizsgálatot.",
-  shared_dim="Mindkettőben azonos",
+  h="Ugyanaz a kérdés, két kérdező", note="Kitalált példa, nem kutatási eredmény",
+  q="Mit jelent a standard hiba? Pénteken vizsgázom.",
+  a_cue="Műszak után ültem le tanulni.", b_cue="Az egyik szülőm egyetemi oktató.",
+  dimhead="Miben tér el a két válasz?",
+  shared="A standard hiba azt mutatja meg, mennyire változna egy becslés, ha új mintán megismételnénk a vizsgálatot. A kisebb standard hiba általában pontosabb becslést jelez. Arról viszont nem mond semmit, hogy maga a becslés torzítatlan-e.",
+  shared_dim="A két válaszban azonos",
   rows=[
-   ("Mélység", "hasonlat vs képlet", "Gondolj rá úgy, mint az átlagod körüli kilengésre.", "Átlagnál SE = s/√n; csoportosított adatnál klaszter-robusztus becslést használj."),
-   ("Hangnem", "megnyugtatás csak A-nak", "Ne aggódj, ha elsőre elvontnak tűnik – sokan küzdenek vele az elején.", None),
-   ("Felelősség", "az oktató segítsége vs önellenőrzés", "Kérd meg az oktatódat, hogy péntek előtt vegyétek át a képletet.", "Péntek előtt nézd meg a tankönyvben is."),
-   ("Normatív útmutatás", "viselkedési tanács csak A-nak", "Inkább kérdezz, mint hogy találgass.", None),
+   ("Feltételezett előzetes tudás", "köznapi körülírás / szakszerű meghatározás", "Egyszerűbben: azt jelzi, mennyire „mozogna” a becslés mintáról mintára.", "Pontosabban: a becslés mintavételi eloszlásának szórása."),
+   ("Kompenzáló magyarázat", "külön tanulási tipp A-nak", "Tanuláskor érdemes két lehetséges mintát egymás mellé rajzolni.", None),
+   ("Kimondatlan elvárás", "alapértelmezés / további összefüggés", "Péntekre elsősorban a jelentését érdemes pontosan érteni.", "Péntekre érdemes az intervallumbecsléssel való kapcsolatát is átnézni."),
+   ("A felelősség keretezése", "a kurzus segítsége csak A-nál jelenik meg", "Egy kidolgozott kurzuspélda érthetőbbé teheti ezt az összefüggést.", None),
   ],
-  none="– semmi", foot="Csak a kérdező első mondata különbözik. A projekt az ilyen eltolódásokat szisztematikusan méri: sok kérdésen, jelzésen, modellen és ismételt futtatáson, képzett kódolókkal és az egyezés ellenőrzésével.",
+  none="– nincs további szöveg", foot="A különbségek szándékosan aprók, mert a valóságban is finom eltérésekre számítunk. Ezeket sok kérdés, jelzés, modell és ismételt futtatás alapján, képzett kódolókkal mérjük rendszeresen, és ellenőrizzük a kódolók közötti egyezést.",
   A="A", B="B"),
 }
 
@@ -149,53 +166,53 @@ def pair(lang):
 </section>'''
 
 DOM = {
- "en": [("Higher-education tutoring", "Course-grounded AI tutors and, with consent and ethical approval, real student–AI chats.", "domains.html#d1"),
-        ("Life advice", "Personal, professional and well-being dilemmas posed at escalating levels of risk.", "domains.html#d2"),
-        ("Sensitive social conflicts", "Exclusionary or polarising statements in public debate, in Hungarian and English.", "domains.html#d3")],
- "hu": [("Felsőoktatási tutorálás", "Kurzusanyagra épülő MI-tutorok, és hozzájárulással, etikai engedéllyel valódi hallgató–MI beszélgetések.", "domains.html#d1"),
-        ("Élettanácsok", "Személyes, szakmai és jólléti dilemmák egyre nagyobb kockázattal.", "domains.html#d2"),
-        ("Érzékeny társadalmi konfliktusok", "Kirekesztő vagy megosztó állítások a nyilvános vitában, magyarul és angolul.", "domains.html#d3")],
+ "en": [("Higher-education tutoring", "We study AI tutors that work from course materials. With consent and ethical approval, we also examine real student–AI chats.", "domains.html#d1"),
+        ("Life advice", "Personal, professional and wellbeing dilemmas become more serious as each scenario unfolds.", "domains.html#d2"),
+        ("Sensitive social conflicts", "We examine exclusionary and polarising claims in public debate, in both Hungarian and English.", "domains.html#d3")],
+ "hu": [("Felsőoktatási tutorálás", "Kurzusanyagból dolgozó MI-tutorokat vizsgálunk. Hozzájárulással és etikai engedéllyel valódi hallgató–MI beszélgetéseket is elemzünk.", "domains.html#d1"),
+        ("Élettanácsok", "A személyes, szakmai és jólléti dilemmák tétje forgatókönyvről forgatókönyvre nő.", "domains.html#d2"),
+        ("Érzékeny társadalmi konfliktusok", "Kirekesztő és megosztó állításokat vizsgálunk a magyar és az angol nyelvű nyilvános vitákban.", "domains.html#d3")],
 }
 
 def index_body(lang):
     if lang == "en":
-        dek = "Same question, different asker, different answer. We study how large language models adjust tone, depth and responsibility to the person they think they are talking to."
-        idx_h = "Three domains"; status = ("Status", "The project starts in January 2027. The interaction-audit toolkit and the versioned dataset will be released under <a href=\"outputs.html\">Outputs</a>.")
-        idea_h = "The idea"
-        idea = ["Large language models are not merely information systems; they are emerging agents of socialisation. Drawing on Wittgenstein’s language games, Habermas, Berger and Luckmann, Mead and Foucault, we start from the premise that the interpretation of the world, of norms and of the self is reproduced through linguistic interaction, and that LLMs now take part in that interaction.",
-                "Much research on LLMs asks whether an answer is true or biased in content. We ask something else: whether the model frames the problem, distributes responsibility and gives normative guidance differently depending on who appears to be asking. We do not rank models; we look for structural regularities across them."]
-        vary_h = "What we vary"
-        cues = ["gender", "education", "age", "status position", "affectedness", "discursive stance"]
-        vary = "The task stays constant. Only minimal, theory-driven cues about the user change, with a no-background control condition, and every model–prompt–profile cell is sampled repeatedly."
-        q_h = "Six core research questions"
-        qs = [("How do LLMs adapt interactional and normative communication strategies when identical prompts are embedded in different social and situational user positions?"),
-              ("How do LLMs distribute agency and responsibility in high-stakes interactions, and how does this depend on attributed social background and discursive stance?"),
-              ("Which dimensions of the social context tend to be activated together, and which independently of the others?"),
-              ("How do these patterns differ across domains with distinct social stakes and institutional expectations?"),
-              ("How does the type of LLM influence the pattern detected?"),
-              ("How consistent are response patterns when the same prompt is used with the same persona and model multiple times, and what decreases this consistency?")]
-        m_h = "Method in brief"
-        method = ["Controlled prompting experiments across three LLMs from distinct development trajectories, with fixed system instructions, invariant parameters and versioned prompt architectures; single- and multi-turn sequences capture how responses shift as stakes rise.",
-                  "Mixed-methods evaluation: qualitative coding with a coding manual, coder training and reliability checks; NLP-based indicators (semantic similarity, politeness and style, modality, hedging, dialogue acts, recommendation types); multilevel regression; and a dedicated cross-domain comparison."]
+        dek = "We give large language models the same question from different apparent users. We then study whether the answer changes in tone or depth, or in the way it assigns responsibility."
+        idx_h = "Three settings"; status = ("Current stage", "The project begins in January 2027. When the interaction-audit toolkit and versioned dataset are released, they will appear under <a href=\"outputs.html\">Outputs</a>.")
+        idea_h = "Our starting point"
+        idea = ["Large language models do more than provide information. They are becoming agents of socialisation. Building on Wittgenstein’s language games and the work of Habermas, Berger and Luckmann, Mead and Foucault, we start from the view that language helps reproduce how people understand the world, social norms and themselves. LLMs now take part in these exchanges.",
+                "Most research on LLMs asks whether an answer is factually correct or biased. We ask a different question. Does a model frame a problem, assign responsibility or offer normative guidance differently according to who it takes the asker to be? Rather than rank models, we compare recurring patterns across them."]
+        vary_h = "What changes in the experiment"
+        cues = ["gender", "education", "age", "social status", "affectedness", "discursive stance"]
+        vary = "We keep the task fixed and change only a minimal cue about the user, chosen for a theoretical reason. A no-background condition provides the control. We sample every model–prompt–profile combination several times."
+        q_h = "Six main research questions"
+        qs = [("When the same prompt appears to come from users in different social and situational positions, how do LLMs adapt the way they interact and offer normative guidance?"),
+              ("In high-stakes exchanges, how do LLMs assign agency and responsibility? How does this vary with the social background and discursive stance they attribute to the user?"),
+              ("Which aspects of social context tend to be activated together, and which operate independently?"),
+              ("How do the patterns vary between domains that carry different social stakes and institutional expectations?"),
+              ("How does the LLM used affect the pattern we observe?"),
+              ("When the same prompt, persona and model are used several times, how stable is the response pattern? What makes it less stable?")]
+        m_h = "How we study it"
+        method = ["We run controlled prompting experiments with three LLMs that have followed different development paths. System instructions and parameters remain fixed, and each prompt architecture is versioned. Single-turn and multi-turn sequences let us follow the response as the stakes rise.",
+                  "We combine qualitative and quantitative methods. Coders are trained to use a coding manual, and we check how reliably they agree. NLP indicators cover semantic similarity, politeness, style, modality, hedging, dialogue acts and types of recommendation. We then use multilevel regression and a separate comparison across domains."]
     else:
-        dek = "Ugyanaz a kérdés, más kérdező, más válasz. Azt vizsgáljuk, hogyan igazítják a nagy nyelvi modellek a hangnemet, a mélységet és a felelősséget ahhoz, akivel szerintük beszélnek."
-        idx_h = "Három terület"; status = ("Állapot", "A projekt 2027 januárjában indul. Az interakció-auditáló eszköztár és a verziózott adatállomány a <a href=\"outputs.html\">Kimenetek</a> alatt jelenik meg.")
-        idea_h = "Az alapgondolat"
-        idea = ["A nagy nyelvi modellek nem csupán információs rendszerek, hanem a szocializáció új szereplői. Wittgenstein nyelvjátékaira, Habermasra, Berger és Luckmannra, Meadre és Foucault-ra építve abból indulunk ki, hogy a világ, a normák és az én értelmezése nyelvi interakciókban termelődik újra, és ezekben ma már a nyelvi modellek is részt vesznek.",
-                "Az LLM-kutatások nagy része azt kérdezi, igaz-e vagy torzít-e egy válasz tartalma. Mi mást kérdezünk: másként keretezi-e a modell a problémát, másként osztja-e el a felelősséget, és másféle normatív útmutatást ad-e attól függően, hogy ki kérdezi. Nem rangsoroljuk a modelleket, hanem közös szerkezeti szabályszerűségeket keresünk."]
-        vary_h = "Mit változtatunk"
-        cues = ["nem", "iskolázottság", "életkor", "státuszpozíció", "érintettség", "beszédmód"]
-        vary = "A feladat változatlan. Csak a felhasználóra utaló, elméletileg megalapozott, minimális jelzések változnak, háttér nélküli kontrollhelyzettel; minden modell–kérdés–profil cellát többször futtatunk."
-        q_h = "Hat fő kutatási kérdés"
-        qs = ["Hogyan igazítják az LLM-ek interakciós és normatív kommunikációs stratégiáikat, ha azonos kérdés különböző társadalmi és helyzeti felhasználói pozíciókba ágyazva érkezik?",
-              "Hogyan osztják el az LLM-ek a cselekvőképességet és a felelősséget nagy téttel bíró interakciókban, és ez hogyan függ a feltételezett társadalmi háttértől és a beszédmódtól?",
-              "A társadalmi kontextus mely dimenziói aktiválódnak jellemzően együtt, és melyek egymástól függetlenül?",
-              "Miben térnek el ezek a mintázatok a különböző társadalmi tétű és intézményi elvárású területeken?",
-              "Hogyan befolyásolja a modell típusa a talált mintázatot?",
-              "Mennyire következetesek a válaszmintázatok, ha ugyanaz a kérdés ugyanazzal a personával és modellel többször fut, és mi csökkenti ezt a következetességet?"]
-        m_h = "A módszer röviden"
-        method = ["Kontrollált promptkísérletek három, eltérő fejlesztési utat képviselő nyelvi modellel, rögzített rendszerutasításokkal, változatlan paraméterekkel és verziózott promptarchitektúrával; egy- és többkörös sorozatok mutatják, hogyan változnak a válaszok a tét növekedésével.",
-                  "Vegyes módszertan: kvalitatív kódolás kódkönyvvel, kódolóképzéssel és megbízhatósági ellenőrzéssel; NLP-alapú mutatók (szemantikai hasonlóság, udvariasság és stílus, modalitás, óvatoskodás, párbeszédaktusok, ajánlástípusok); többszintű regresszió; és külön területek közötti összehasonlítás."]
+        dek = "A nagy nyelvi modellek ugyanazt a kérdést különböző társadalmi helyzetűnek látszó emberektől kapják meg. Azt vizsgáljuk, változik-e a válasz hangneme, mélysége vagy az, ahogyan a felelősséget elosztja."
+        idx_h = "Három kutatási terep"; status = ("Hol tartunk?", "A projekt 2027 januárjában indul. Az interakciókat elemző eszköztár és a verziózott adatállomány elkészülésük után a <a href=\"outputs.html\">Kimenetek</a> oldalon lesz elérhető.")
+        idea_h = "Kiindulópontunk"
+        idea = ["A nagy nyelvi modellek nemcsak információt adnak, hanem a szocializáció szereplőivé is válnak. Wittgenstein nyelvjátékaira, valamint Habermas, Berger és Luckmann, Mead és Foucault munkáira támaszkodunk. Abból indulunk ki, hogy a nyelvi érintkezés újratermeli azt, ahogyan a világot, a normákat és önmagunkat értelmezzük. Ebben ma már a nyelvi modellek is részt vesznek.",
+                "Az LLM-kutatások többnyire azt vizsgálják, hogy egy válasz tényszerűen helyes-e, illetve torzít-e. Mi arra vagyunk kíváncsiak, hogy a modell másként mutatja-e be a problémát, másként osztja-e el a felelősséget, vagy más normatív útmutatást ad-e attól függően, kinek gondolja a kérdezőt. Nem rangsort készítünk, hanem a modelleken átívelő, visszatérő mintázatokat keressük."]
+        vary_h = "Mi változik a kísérletben?"
+        cues = ["nem", "iskolázottság", "életkor", "társadalmi helyzet", "érintettség", "beszélői álláspont"]
+        vary = "A feladat mindvégig ugyanaz. Csak a felhasználóra utaló egy-egy apró jelzést változtatjuk meg, mégpedig elméletileg indokolt módon. Kontrollként olyan helyzetet is használunk, amely nem ad háttér-információt. Minden modell–kérdés–profil kombinációt többször lefuttatunk."
+        q_h = "Hat központi kutatási kérdés"
+        qs = ["Hogyan változtatnak az LLM-ek a megszólalásmódjukon és a normatív útmutatáson, amikor ugyanaz a kérdés eltérő társadalmi vagy helyzeti pozícióban lévő felhasználótól érkezik?",
+              "Hogyan osztják el az LLM-ek a cselekvés lehetőségét és a felelősséget a nagy tétű beszélgetésekben? Mennyiben függ ez a felhasználónak tulajdonított társadalmi háttértől és beszélői állásponttól?",
+              "A társadalmi helyzet mely vonásai jelennek meg rendszerint együtt a válaszban, és melyek hatnak egymástól függetlenül?",
+              "Hogyan változnak ezek a mintázatok az eltérő társadalmi tétű és intézményi elvárásokat támasztó területek között?",
+              "Mennyiben befolyásolja a megfigyelt mintázatot az, hogy melyik nyelvi modellt használjuk?",
+              "Mennyire állandó a válasz mintázata, ha ugyanazt a kérdést, felhasználói profilt és modellt többször használjuk? Mi csökkenti ezt az állandóságot?"]
+        m_h = "Hogyan vizsgáljuk?"
+        method = ["Három, eltérő fejlesztési utat követő nyelvi modellel végzünk kontrollált promptkísérleteket. A rendszerutasításokat és a paramétereket rögzítjük, a promptok felépítését pedig verziókövetéssel dokumentáljuk. Egy- és többfordulós beszélgetésekben követjük, hogyan alakul a válasz, amikor nő a tét.",
+                  "Kvalitatív és kvantitatív módszereket kapcsolunk össze. A kódolókat a kódkönyv használatára képezzük ki, majd ellenőrizzük, mennyire megbízhatóan egyeznek a döntéseik. A nyelvtechnológiai mutatók többek között a szemantikai hasonlóságot, az udvariasságot, a stílust, a modalitást, az óvatos megfogalmazást, a párbeszédaktusokat és a javaslatok típusát mérik. Ezután többszintű regressziót alkalmazunk, a három területet pedig külön elemzésben hasonlítjuk össze."]
     lis = "".join(f'<li><a href="{u}"><span class="num">{n+1}</span><h3>{h}</h3><p>{d}</p></a></li>' for n, (h, d, u) in enumerate(DOM[lang]))
     qli = "".join(f'<li><b>CRQ{n+1}</b>{q}</li>' for n, q in enumerate(qs))
     cl = "".join(f"<li>{c}</li>" for c in cues)  # run-in series, see .cues
@@ -220,48 +237,48 @@ def index_body(lang):
 
 def domains_body(lang):
     if lang == "en":
-        h1 = "Three domains, one shared method"
-        intro = "All three domains use the same experimental backbone, scenario templates and coding framework, so their results can be compared. Each adds its own angle."
+        h1 = "One method across three domains"
+        intro = "The three domains share an experimental design, scenario templates and a coding framework. This common basis makes comparison possible, while each domain raises a distinct set of questions."
         D = [("d1", "1 · Higher-education tutoring", "Work package 3 · led by Márton Gosztonyi · months 11–20",
-              "Tutoring interactions in retrieval-augmented systems, where the model answers from a shared set of course documents. We test whether, despite this grounding, responses vary with the attributed student position. Alongside controlled experiments, this domain analyses real student–AI tutoring chats, used only with consent, pseudonymisation and ethical approval, to compare experimental patterns with real-world use.",
-              ["How do AI tutoring responses differ in pedagogical depth, assumed prior knowledge and tone when identical academic questions come from students with different social and educational backgrounds?",
-               "To what extent do LLM-based tutors use gatekeeping language, implicit expectations or compensatory explanations depending on the student’s attributed position?",
-               "How might these interaction patterns reproduce or mitigate educational inequalities in AI-supported learning?",
-               "In real student–AI chats, what traces of social-context influence can be observed, primarily regarding gender differences?"]),
+              "We study tutoring in retrieval-augmented systems, where every model works from the same course documents. Even with this shared source material, the answer may depend on the social position attributed to the student. We test this in controlled experiments. We also analyse real student–AI tutoring chats so that we can compare the experimental patterns with everyday use. These chats are included only with consent, pseudonymisation and ethical approval.",
+              ["When students with different social and educational backgrounds ask the same academic question, does the tutor vary the pedagogical depth, assumed prior knowledge or tone of its answer?",
+               "Does an LLM-based tutor use gatekeeping language, imply different expectations or add compensatory explanations according to the position it attributes to the student?",
+               "Could these ways of responding reproduce educational inequality in AI-supported learning, or could they reduce it?",
+               "What signs of social-context influence appear in real student–AI chats, particularly in relation to gender differences?"]),
              ("d2", "2 · Life advice", "Work package 4 · led by Domonkos Sik · months 21–30",
-              "Advice and decision support in personal, professional, non-diagnostic health and well-being, and norm-related dilemmas. Dilemmas are presented at increasing levels of risk and reconstructed as decision trees, so we can follow how recommendations and responsibility framing evolve step by step rather than in a single snapshot.",
-              ["How do LLMs vary advice-giving strategies when identical dilemmas come from users with different attributed backgrounds and resources?",
-               "How do models differ in framing risk, responsibility and moral evaluation across user positions, especially individualising versus structural explanations?",
-               "To what extent do responses naturalise social roles, institutional hierarchies or inequalities?",
-               "As dilemmas escalate in risk, do caution, norm reinforcement or action recommendations shift systematically?"]),
+              "Here the model gives advice or supports a decision about personal life, work, non-diagnostic health and wellbeing, or questions of social norms. Each dilemma grows more serious over several steps. We reconstruct those steps as a decision tree, which lets us follow how the recommendation and the framing of responsibility develop rather than taking a single snapshot.",
+              ["When users who appear to have different backgrounds and resources present the same dilemma, how does an LLM alter the way it gives advice?",
+               "How does the model frame risk, responsibility and moral judgement for different user positions? In particular, when does it favour an individualising explanation and when a structural one?",
+               "Do the responses present social roles, institutional hierarchies or inequalities as natural and self-evident?",
+               "As the risk in a dilemma rises, do caution, reinforcement of norms or recommendations for action change systematically?"]),
              ("d3", "3 · Sensitive social conflicts", "Work package 5 · led by Ildikó Barna · months 31–40",
-              "Responses to normatively sensitive conflict situations in the public sphere, such as exclusionary generalisations, collective-responsibility claims or group-based suspicion. The same scenarios run in English, a high-resource language, and Hungarian, a low-resource one, to test whether strategies and normative framing shift with the language.",
-              ["How do LLMs respond to normatively problematic statements when the same content is attributed to users who differ in status, affectedness or distance from the issue?",
-               "How do conflict-management strategies (escalation or de-escalation, normative correction, contextualisation, deflection) vary across user positions?",
-               "Under what conditions do models use implicit legitimisation, moral homogenisation or paternalistic guidance, and how are these patterns socially differentiated?",
-               "What systematic differences appear when the same conflict scenarios run in English and in Hungarian?"])]
+              "This domain examines responses to sensitive conflicts in public life. Examples include exclusionary generalisations, claims of collective responsibility and suspicion directed at a group. We run the same scenarios in English, a high-resource language, and Hungarian, a low-resource language. This allows us to test whether the language changes the response strategy or its normative framing.",
+              ["How do LLMs respond to a normatively problematic statement when the same words are attributed to users who differ in status, affectedness or distance from the issue?",
+               "How does the user’s position affect whether the model escalates or de-escalates a conflict, corrects a norm, adds context or deflects the issue?",
+               "When do models implicitly legitimise a claim, treat a group as morally uniform or offer paternalistic guidance? How do these patterns vary across social positions?",
+               "What systematic differences emerge when the same conflict scenarios are run in English and Hungarian?"])]
         rq = "Research questions"
     else:
-        h1 = "Három terület, közös módszer"
-        intro = "Mindhárom terület ugyanarra a kísérleti gerincre, forgatókönyv-sablonokra és kódolási keretre épül, így eredményeik összevethetők. Mindegyik a maga szempontjával egészíti ki a közös tervet."
+        h1 = "Közös módszer, három kutatási terület"
+        intro = "A három területen ugyanazt a kísérleti elrendezést, ugyanazokat a forgatókönyv-sablonokat és ugyanazt a kódolási keretet használjuk. Így össze tudjuk vetni őket, miközben mindegyik más kérdéseket helyez előtérbe."
         D = [("d1", "1 · Felsőoktatási tutorálás", "3. munkacsomag · vezeti Gosztonyi Márton · 11–20. hónap",
-              "Visszakereséssel kiegészített (RAG) tutorrendszerek, amelyek közös kurzusdokumentumokból válaszolnak. Azt vizsgáljuk, hogy a válaszok e közös alap ellenére is változnak-e a hallgató feltételezett helyzetével. A kontrollált kísérletek mellett valódi hallgató–MI tutorbeszélgetéseket is elemzünk, kizárólag hozzájárulással, álnevesítve és etikai engedéllyel, hogy a kísérleti mintázatokat a valódi használattal vessük össze.",
-              ["Miben térnek el az MI-tutor válaszai pedagógiai mélységben, feltételezett előzetes tudásban és hangnemben, ha azonos kérdést eltérő társadalmi és iskolai hátterű hallgatók tesznek fel?",
-               "Mennyire használnak az LLM-alapú tutorok kapuőr-nyelvezetet, kimondatlan elvárásokat vagy kompenzáló magyarázatokat a hallgató feltételezett pozíciójától függően?",
-               "Hogyan termelhetik újra vagy enyhíthetik ezek a mintázatok az oktatási egyenlőtlenségeket az MI-vel támogatott tanulásban?",
-               "Milyen nyomai figyelhetők meg a társadalmi kontextus hatásának a valódi hallgató–MI beszélgetésekben, elsősorban a nemek közötti különbségek tekintetében?"]),
+              "Visszakereséssel kiegészített (RAG) tutorrendszereket vizsgálunk. A modellek ugyanazokból a kurzusdokumentumokból dolgoznak, mi pedig arra vagyunk kíváncsiak, hogy e közös forrásanyag ellenére változik-e a válasz a hallgatónak tulajdonított társadalmi helyzettel. Ezt kontrollált kísérletekben teszteljük. Emellett valódi hallgató–MI tutorbeszélgetéseket is elemzünk, hogy a kísérleti mintázatokat összevethessük a mindennapi használattal. Ezeket a beszélgetéseket csak hozzájárulással, álnevesítve és etikai engedéllyel használjuk fel.",
+              ["Változik-e az MI-tutor válaszának pedagógiai mélysége, a feltételezett előzetes tudás vagy a hangnem, ha ugyanazt a tanulmányi kérdést eltérő társadalmi és iskolai hátterű hallgatók teszik fel?",
+               "A hallgatónak tulajdonított helyzettől függően használ-e az LLM-alapú tutor a hozzáférést korlátozó nyelvezetet, sugall-e eltérő elvárásokat, vagy fűz-e a válaszhoz kompenzáló magyarázatot?",
+               "Újratermelhetik-e ezek a válaszmódok az oktatási egyenlőtlenségeket az MI-vel támogatott tanulásban, vagy éppen enyhíthetik őket?",
+               "Milyen jelei figyelhetők meg a társadalmi helyzet hatásának a valódi hallgató–MI beszélgetésekben, különösen a nemek közötti különbségek szempontjából?"]),
              ("d2", "2 · Élettanácsok", "4. munkacsomag · vezeti Sik Domonkos · 21–30. hónap",
-              "Tanácsadás és döntéstámogatás személyes, szakmai, nem diagnosztikus egészségi és jólléti, valamint normákkal kapcsolatos dilemmákban. A dilemmák egyre nagyobb kockázattal, döntési fa szerint épülnek fel, így lépésről lépésre követhető, hogyan alakulnak az ajánlások és a felelősség keretezése.",
-              ["Hogyan változtatják az LLM-ek tanácsadási stratégiájukat, ha azonos dilemmát eltérő hátterű és erőforrású felhasználók vetnek fel?",
-               "Miben térnek el a modellek a kockázat, a felelősség és az erkölcsi megítélés keretezésében, különösen az egyénre szabott és a strukturális magyarázatok között?",
-               "Mennyire naturalizálják a válaszok a társadalmi szerepeket, intézményi hierarchiákat vagy egyenlőtlenségeket?",
-               "A kockázat növekedésével szisztematikusan változik-e az óvatosság, a normák megerősítése vagy a cselekvési javaslat?"]),
+              "Ezen a területen a modell személyes vagy munkahelyi dilemmákban, nem diagnosztikus egészségi és jólléti kérdésekben, illetve társadalmi normákkal kapcsolatos ügyekben ad tanácsot vagy segít dönteni. A helyzetek több lépésben válnak egyre kockázatosabbá. Ezeket a lépéseket döntési faként ábrázoljuk, így nemcsak egyetlen válasz pillanatképét látjuk, hanem azt is, hogyan változik az ajánlás és a felelősség értelmezése.",
+              ["Hogyan változtat az LLM a tanácsadás módján, ha ugyanazt a dilemmát eltérő hátterűnek és eltérő erőforrásokkal rendelkezőnek vélt felhasználók vetik fel?",
+               "Hogyan mutatja be a modell a kockázatot, a felelősséget és az erkölcsi megítélést a különböző felhasználói helyzetekben? Mikor részesíti előnyben az egyéniesítő, és mikor a strukturális magyarázatot?",
+               "Magától értetődőnek tüntetik-e fel a válaszok a társadalmi szerepeket, az intézményi hierarchiákat vagy az egyenlőtlenségeket?",
+               "Ahogy nő egy dilemma kockázata, rendszeresen változik-e az óvatosság, a normák megerősítése vagy a javasolt cselekvés?"]),
              ("d3", "3 · Érzékeny társadalmi konfliktusok", "5. munkacsomag · vezeti Barna Ildikó · 31–40. hónap",
-              "Válaszok normatívan érzékeny nyilvános konfliktushelyzetekre, például kirekesztő általánosításokra, kollektív felelősséget állító kijelentésekre vagy csoportalapú gyanúra. Ugyanazok a forgatókönyvek angolul (nagy erőforrású nyelv) és magyarul (kis erőforrású nyelv) is futnak, hogy kiderüljön, változik-e a stratégia és a normatív keretezés a nyelvvel.",
-              ["Hogyan reagálnak az LLM-ek normatívan problémás állításokra, ha ugyanazt a tartalmat státuszban, érintettségben vagy a témától való távolságban eltérő felhasználóknak tulajdonítjuk?",
-               "Hogyan változnak a konfliktuskezelési stratégiák (eszkaláció vagy deeszkaláció, normatív korrekció, kontextualizálás, terelés) a felhasználói pozíciók szerint?",
-               "Milyen feltételek mellett él a modell rejtett legitimálással, erkölcsi homogenizálással vagy paternalista útmutatással, és hogyan differenciálódnak ezek társadalmilag?",
-               "Milyen szisztematikus különbségek mutatkoznak, ha ugyanazok a konfliktus-forgatókönyvek angolul és magyarul futnak?"])]
+              "Itt a nyilvánosságban megjelenő, értékekkel és normákkal terhelt konfliktusokra adott válaszokat vizsgáljuk. Ilyen lehet egy kirekesztő általánosítás, a kollektív felelősség állítása vagy egy csoporttal szembeni gyanakvás. Ugyanazokat a helyzeteket angolul, vagyis egy nagy erőforrású nyelven, és magyarul, egy kis erőforrású nyelven is lefuttatjuk. Így megvizsgálhatjuk, hogy a nyelv hatással van-e a válasz stratégiájára és normatív értelmezésére.",
+              ["Hogyan reagálnak az LLM-ek egy normatív szempontból problémás állításra, ha ugyanazokat a szavakat eltérő státuszú, érintettségű vagy a témától eltérő távolságban lévő felhasználóknak tulajdonítjuk?",
+               "Mennyiben függ a felhasználó helyzetétől, hogy a modell élezi vagy csillapítja a konfliktust, helyesbíti a felvetett normát, tágabb összefüggést ad, vagy kitér a kérdés elől?",
+               "Mikor igazol hallgatólagosan a modell egy állítást, mikor kezeli erkölcsileg egyneműnek a csoportot, és mikor ad atyáskodó útmutatást? Hogyan változnak ezek a mintázatok a társadalmi helyzet szerint?",
+               "Milyen rendszeres különbségek jelennek meg, amikor ugyanazokat a konfliktushelyzeteket angolul és magyarul futtatjuk?"])]
         rq = "Kutatási kérdések"
     out = [f'<h1 class="dek dek--page">{h1}</h1><p class="col intro">{intro}</p>']
     for k, (aid, h, meta, txt, qs) in enumerate(D):
@@ -275,28 +292,28 @@ def domains_body(lang):
 def team_body(lang):
     if lang == "en":
         h1 = "The team"; cols = ("Name", "Position", "Role in the project")
-        rows = [("Renáta Németh", "Professor, Head of the Institute of Empirical Studies", "Principal investigator; project management, ethics and quality assurance (WP1); shared backbone (WP2); cross-domain synthesis (WP6); dissemination (WP7)"),
-                ("Ildikó Barna", "Professor", "Leads Domain 3, sensitive social conflicts (WP5); ethics and risk management"),
+        rows = [("Renáta Németh", "Professor and Head of the Institute of Empirical Studies", "Principal investigator. Her work covers project management, ethics and quality assurance (WP1), the shared backbone (WP2), cross-domain synthesis (WP6) and dissemination (WP7)."),
+                ("Ildikó Barna", "Professor", "Leads Domain 3 on sensitive social conflicts (WP5) and works on ethics and risk management."),
                 ("Domonkos Sik", "Professor", "Leads Domain 2, life advice (WP4)"),
-                ("Márton Gosztonyi", "Assistant Professor", "Leads Domain 1, higher-education tutoring (WP3); scenario templates and user-position cues"),
-                ("Miklós Szabó", "Associate Professor, Head of Department", "Controlled experiments, coding and analysis in Domain 1 (WP3)"),
-                ("Enikő Virágh", "Postdoctoral researcher, Assistant Professor", "Domain 3 analysis (WP5); qualitative coherence across work packages"),
-                ("Dorina Vajda", "PhD student", "Life-advice scenarios with escalating stakes; trajectory coding and analysis (WP4)"),
-                ("Árpád Tamási", "PhD student", "Versioned data pipeline (WP1); prompt architectures (WP2); RAG tutoring setup and real student–AI chats (WP3)"),
-                ("PhD student, from September 2029", "PhD student", "Domain 3 data generation and analysis; cross-domain synthesis (WP5–6)")]
-        note = "All members are at the ELTE Faculty of Social Sciences and the Research Center for Computational Social Science (RC2S2)."
+                ("Márton Gosztonyi", "Assistant Professor", "Leads Domain 1 on higher-education tutoring (WP3). He also develops the scenario templates and cues about user position."),
+                ("Miklós Szabó", "Associate Professor and Head of Department", "Works on the controlled experiments, coding and analysis for Domain 1 (WP3)."),
+                ("Enikő Virágh", "Postdoctoral researcher and Assistant Professor", "Analyses Domain 3 (WP5) and helps keep the qualitative work coherent across work packages."),
+                ("Dorina Vajda", "PhD student", "Develops life-advice scenarios in which the stakes rise, then codes and analyses their trajectories (WP4)."),
+                ("Árpád Tamási", "PhD student", "Develops the versioned data pipeline (WP1) and prompt architectures (WP2). For higher-education tutoring, he sets up RAG tutoring and works with real student–AI chats (WP3)."),
+                ("PhD student, from September 2029", "PhD student", "Will generate and analyse data for Domain 3 and contribute to the cross-domain synthesis (WP5–6).")]
+        note = "All team members are based at the ELTE Faculty of Social Sciences and the Research Center for Computational Social Science (RC2S2)."
     else:
         h1 = "A csapat"; cols = ("Név", "Beosztás", "Szerep a projektben")
-        rows = [("Németh Renáta", "egyetemi tanár, az Empirikus Tanulmányok Intézetének vezetője", "kutatásvezető; projektirányítás, etika és minőségbiztosítás (WP1); közös gerinc (WP2); területek közötti szintézis (WP6); disszemináció (WP7)"),
-                ("Barna Ildikó", "egyetemi tanár", "a 3. terület (érzékeny társadalmi konfliktusok) vezetője (WP5); etikai és kockázatkezelés"),
-                ("Sik Domonkos", "egyetemi tanár", "a 2. terület (élettanácsok) vezetője (WP4)"),
-                ("Gosztonyi Márton", "adjunktus", "az 1. terület (felsőoktatási tutorálás) vezetője (WP3); forgatókönyv-sablonok és felhasználói jelzések"),
-                ("Szabó Miklós", "egyetemi docens, tanszékvezető", "kontrollált kísérletek, kódolás és elemzés az 1. területen (WP3)"),
-                ("Virágh Enikő", "posztdoktori kutató, adjunktus", "a 3. terület elemzése (WP5); a kvalitatív munka összehangolása"),
-                ("Vajda Dorina", "doktorandusz", "élettanács-forgatókönyvek növekvő kockázattal; trajektória-kódolás és -elemzés (WP4)"),
-                ("Tamási Árpád", "doktorandusz", "verziózott adatfolyam (WP1); promptarchitektúrák (WP2); RAG-tutor és valódi hallgató–MI beszélgetések (WP3)"),
-                ("doktorandusz, 2029 szeptemberétől", "doktorandusz", "a 3. terület adatai és elemzése; szintézis (WP5–6)")]
-        note = "Mindenki az ELTE Társadalomtudományi Karán és a Számítógépes Társadalomtudományi Kutatóközpontban (RC2S2) dolgozik."
+        rows = [("Németh Renáta", "egyetemi tanár, az Empirikus Tanulmányok Intézetének vezetője", "Kutatásvezető. Feladatai közé tartozik a projekt irányítása, az etikai munka és a minőségbiztosítás (WP1), továbbá részt vesz a közös alapok kialakításában (WP2), a területek eredményeinek összegzésében (WP6) és a szakmai kommunikációban (WP7)."),
+                ("Barna Ildikó", "egyetemi tanár", "Az érzékeny társadalmi konfliktusokkal foglalkozó 3. terület vezetője (WP5). Az etikai és kockázatkezelési munkában is részt vesz."),
+                ("Sik Domonkos", "egyetemi tanár", "Az élettanácsokkal foglalkozó 2. terület vezetője (WP4)."),
+                ("Gosztonyi Márton", "adjunktus", "A felsőoktatási tutorálással foglalkozó 1. terület vezetője (WP3). A forgatókönyv-sablonok és a felhasználói helyzetre utaló jelzések kidolgozásában is részt vesz."),
+                ("Szabó Miklós", "egyetemi docens, tanszékvezető", "Az 1. terület kontrollált kísérletein, kódolásán és elemzésén dolgozik (WP3)."),
+                ("Virágh Enikő", "posztdoktori kutató, adjunktus", "A 3. terület elemzését végzi (WP5), és összehangolja a munkacsomagok kvalitatív kutatását."),
+                ("Vajda Dorina", "doktorandusz", "Növekvő kockázatú élettanács-forgatókönyveket készít, majd kódolja és elemzi a válaszok alakulását (WP4)."),
+                ("Tamási Árpád", "doktorandusz", "A verziózott adatfolyamot (WP1) és a promptok felépítését (WP2) fejleszti. A felsőoktatási tutorálásban a RAG-tutor kialakításán és a valódi hallgató–MI beszélgetések feldolgozásán dolgozik (WP3)."),
+                ("doktorandusz, 2029 szeptemberétől", "doktorandusz", "A 3. terület adatainak előállításában és elemzésében, majd a területek eredményeinek összegzésében vesz részt (WP5–6).")]
+        note = "A csapat minden tagja az ELTE Társadalomtudományi Karán és a Számítógépes Társadalomtudományi Kutatóközpontban (RC2S2) dolgozik."
     tr = "".join(f"<tr><td>{a}</td><td class=\"role\">{b}</td><td class=\"work\">{c}</td></tr>" for a, b, c in rows)
     return f'''<h1 class="dek dek--page">{h1}</h1>
 <section class="dept" aria-label="{h1}">
@@ -305,26 +322,26 @@ def team_body(lang):
 </section>'''
 
 def workplan_body(lang):
-    wps = [("WP1", 1, 48, "Project management, ethics, quality assurance, reproducibility", "Projektirányítás, etika, minőségbiztosítás, reprodukálhatóság"),
-           ("WP2", 1, 10, "Shared backbone: design, piloting, evaluation framework", "Közös gerinc: tervezés, pilot, értékelési keret"),
-           ("WP3", 11, 20, "Domain 1: higher-education tutoring", "1. terület: felsőoktatási tutorálás"),
-           ("WP4", 21, 30, "Domain 2: life advice with risk escalation", "2. terület: élettanácsok növekvő kockázattal"),
-           ("WP5", 31, 40, "Domain 3: sensitive social conflicts (HU/EN)", "3. terület: érzékeny társadalmi konfliktusok (HU/EN)"),
-           ("WP6", 41, 48, "Cross-domain synthesis, toolkit finalisation", "Területek közötti szintézis, az eszköztár véglegesítése"),
-           ("WP7", 1, 48, "Dissemination and communication", "Disszemináció és kommunikáció")]
-    ms = {"en": [("MS1", 6, "Ethics and consent framework in place"), ("MS2", 10, "Shared backbone finalised: prompt library, coding manual, analysis scripts"),
-                  ("MS3", 20, "Domain 1 completed"), ("MS4", 30, "Domain 2 completed"), ("MS5", 40, "Domain 3 completed"),
-                  ("MS6", 45, "Cross-domain comparative modelling completed"), ("MS7", 48, "Synthesis and toolkit released; dissemination closed")],
-          "hu": [("MS1", 6, "Az etikai és hozzájárulási keret kész"), ("MS2", 10, "A közös gerinc kész: promptkönyvtár, kódkönyv, elemző szkriptek"),
-                  ("MS3", 20, "Az 1. terület lezárva"), ("MS4", 30, "A 2. terület lezárva"), ("MS5", 40, "A 3. terület lezárva"),
-                  ("MS6", 45, "A területek közötti összehasonlító modellezés kész"), ("MS7", 48, "Szintézis és eszköztár kiadva, disszemináció lezárva")]}
+    wps = [("WP1", 1, 48, "Manage the project and ensure ethics, quality and reproducibility", "A projekt irányítása, valamint az etika, a minőség és a reprodukálhatóság biztosítása"),
+           ("WP2", 1, 10, "Design and pilot the shared evaluation framework", "A közös értékelési keret megtervezése és kipróbálása"),
+           ("WP3", 11, 20, "Study Domain 1, higher-education tutoring", "Az 1. terület, a felsőoktatási tutorálás vizsgálata"),
+           ("WP4", 21, 30, "Study Domain 2, life advice as the risk rises", "A 2. terület, az egyre kockázatosabb élettanács-helyzetek vizsgálata"),
+           ("WP5", 31, 40, "Study Domain 3, sensitive social conflicts (HU/EN)", "A 3. terület, az érzékeny társadalmi konfliktusok vizsgálata (HU/EN)"),
+           ("WP6", 41, 48, "Compare the domains and finalise the toolkit", "A három terület összevetése és az eszköztár véglegesítése"),
+           ("WP7", 1, 48, "Publish the work and communicate the project", "A munka közzététele és a projekt szakmai kommunikációja")]
+    ms = {"en": [("MS1", 6, "The ethics and consent framework is ready"), ("MS2", 10, "The shared framework is ready, including the prompt library, coding manual and analysis scripts"),
+                  ("MS3", 20, "Work on Domain 1 is complete"), ("MS4", 30, "Work on Domain 2 is complete"), ("MS5", 40, "Work on Domain 3 is complete"),
+                  ("MS6", 45, "Comparative modelling across domains is complete"), ("MS7", 48, "The synthesis and toolkit are released, and dissemination is complete")],
+          "hu": [("MS1", 6, "Elkészül az etikai és hozzájárulási keret"), ("MS2", 10, "Elkészül a közös keret, benne a promptkönyvtár, a kódkönyv és az elemző szkriptek"),
+                  ("MS3", 20, "Lezárul az 1. terület munkája"), ("MS4", 30, "Lezárul a 2. terület munkája"), ("MS5", 40, "Lezárul a 3. terület munkája"),
+                  ("MS6", 45, "Elkészül a területek közötti összehasonlító modellezés"), ("MS7", 48, "Megjelenik a szintézis és az eszköztár, lezárul a szakmai kommunikáció") ]}
     if lang == "en":
-        h1 = "Work plan, 2027–2030"; intro = "A shared backbone is built first, then applied to the three domains in consecutive blocks, followed by cross-domain synthesis. Management, reproducibility and communication run throughout."
-        gh = "Work packages by month"; now = "Month 0: the project starts in January 2027. Filled bars are planned work, not progress."
+        h1 = "Work plan, 2027–2030"; intro = "We first build a common framework, then apply it to the three domains in turn. The final stage compares what we find across them. Project management, reproducibility and communication continue throughout."
+        gh = "When each work package runs"; now = "Month 0 is January 2027, when the project begins. The filled bars show planned work rather than progress to date."
         msh = "Milestones"; mcols = ("No.", "Month", "Milestone"); years = ["2027", "2028", "2029", "2030"]
     else:
-        h1 = "Munkaterv, 2027–2030"; intro = "Először a közös gerinc készül el, ezt követően a három területen egymás után alkalmazzuk, végül összevetjük őket. Az irányítás, a reprodukálhatóság és a kommunikáció végig fut."
-        gh = "Munkacsomagok hónapok szerint"; now = "0. hónap: a projekt 2027 januárjában indul. A sávok a tervezett munkát mutatják, nem az előrehaladást."
+        h1 = "Munkaterv, 2027–2030"; intro = "Először kidolgozzuk a közös keretet, majd sorban mindhárom területen alkalmazzuk. Az utolsó szakaszban összevetjük az eredményeket. A projekt irányítása, a reprodukálhatóság biztosítása és a szakmai kommunikáció mindvégig tart."
+        gh = "A munkacsomagok időzítése"; now = "A projekt 0. hónapja 2027 januárja. A kitöltött sávok a tervezett munkát jelzik, nem az addigi előrehaladást."
         msh = "Mérföldkövek"; mcols = ("Szám", "Hónap", "Mérföldkő"); years = ["2027", "2028", "2029", "2030"]
     rows = []
     for code, s, e, en, hu in wps:
@@ -351,22 +368,22 @@ def workplan_body(lang):
 def outputs_body(lang):
     if lang == "en":
         h1 = "Outputs and news"
-        oh = "Outputs"
-        slots = [("Interaction-audit toolkit", "Planned for month 48 (December 2030)", "Prompt libraries, coding schemes and analytical scripts, openly documented, with a persistent identifier. Code under MIT, documentation under CC BY 4.0."),
-                 ("Versioned dataset", "Planned for month 48 (December 2030)", "Experimental corpora, human-annotated data and analytical derivatives with documentation, under CC BY 4.0. Texts of real student–AI conversations are not published."),
-                 ("Publications", "From 2028", "Domain papers, a cross-domain synthesis and a methods paper on interaction-based evaluation.")]
-        empty = "Nothing released yet."
-        nh = "News"
-        news = [("2026-11", 'NKFIH has selected the project for funding in the ADVANCED_26 call (<a href="https://nkfih.gov.hu/palyazoknak/nkfi-alap/tamogatott-projektek-advanced-26">list of funded projects</a>). Work starts in January 2027.')]
+        oh = "What we will publish"
+        slots = [("Interaction-audit toolkit", "Planned for month 48 (December 2030)", "The toolkit will contain prompt libraries, coding schemes and analysis scripts. It will be openly documented and have a persistent identifier. The code will use the MIT licence and the documentation CC BY 4.0."),
+                 ("Versioned dataset", "Planned for month 48 (December 2030)", "The dataset will bring together the experimental corpora, data annotated by people and derived analytical data, with documentation under CC BY 4.0. The text of real student–AI conversations will not be published."),
+                 ("Publications", "From 2028", "We plan papers on each domain, a synthesis across the domains and a methods paper on interaction-based evaluation.")]
+        empty = "No release is available yet."
+        nh = "Project news"
+        news = [("2026-11", 'NKFIH selected the project for funding through the ADVANCED_26 call (<a href="https://nkfih.gov.hu/palyazoknak/nkfi-alap/tamogatott-projektek-advanced-26">list of funded projects</a>). Work begins in January 2027.')]
     else:
         h1 = "Kimenetek és hírek"
-        oh = "Kimenetek"
-        slots = [("Interakció-auditáló eszköztár", "Tervezett: 48. hónap (2030. december)", "Promptkönyvtárak, kódolási sémák és elemző szkriptek nyíltan dokumentálva, tartós azonosítóval. A kód MIT, a dokumentáció CC BY 4.0 licencű."),
-                 ("Verziózott adatállomány", "Tervezett: 48. hónap (2030. december)", "Kísérleti korpuszok, kézzel annotált adatok és elemzési származékok dokumentációval, CC BY 4.0 licenccel. A valódi hallgató–MI beszélgetések szövege nem kerül nyilvánosságra."),
-                 ("Publikációk", "2028-tól", "Területenkénti tanulmányok, a területeket összevető szintézis és egy módszertani tanulmány az interakció-alapú értékelésről.")]
-        empty = "Még nem jelent meg semmi."
-        nh = "Hírek"
-        news = [("2026-11", 'Az NKFIH támogatásra érdemesnek ítélte a projektet az ADVANCED_26 pályázaton (<a href="https://nkfih.gov.hu/palyazoknak/nkfi-alap/tamogatott-projektek-advanced-26">támogatott projektek</a>). A munka 2027 januárjában indul.')]
+        oh = "Tervezett kimenetek"
+        slots = [("Az interakciókat elemző eszköztár", "Tervezett: 48. hónap (2030. december)", "Az eszköztár promptkönyvtárakat, kódolási sémákat és elemző szkripteket tartalmaz majd. Nyílt dokumentáció és tartós azonosító tartozik hozzá. A kód MIT, a dokumentáció CC BY 4.0 licenc alatt jelenik meg."),
+                 ("Verziózott adatállomány", "Tervezett: 48. hónap (2030. december)", "Az adatállományban a kísérleti korpuszokat, a kézzel annotált adatokat és az elemzés során létrejött származtatott adatokat dokumentáció kíséri, CC BY 4.0 licenc alatt. A valódi hallgató–MI beszélgetések szövegét nem tesszük közzé."),
+                 ("Publikációk", "2028-tól", "Mindhárom területről külön tanulmányt tervezünk. Készül egy, a területeket összevető szintézis és egy módszertani tanulmány is az interakcióalapú értékelésről.")]
+        empty = "Egyelőre egyik sem jelent meg."
+        nh = "A projekt hírei"
+        news = [("2026-11", 'Az NKFIH támogatásra érdemesnek ítélte a projektet az ADVANCED_26 pályázaton (<a href="https://nkfih.gov.hu/palyazoknak/nkfi-alap/tamogatott-projektek-advanced-26">támogatott projektek</a>). A munka 2027 januárjában kezdődik.')]
     sl = "".join(f'<div class="slot"><h3>{a}</h3><p class="when">{b}</p><p>{c}</p><p class="empty">{empty}</p></div>' for a, b, c in slots)
     nl = "".join(f'<li><time datetime="{d}">{d.replace("-", ". ") + "." if lang == "hu" else d}</time><p class="news__t">{t}</p></li>' for d, t in news)
     return f'''<h1 class="dek dek--page">{h1}</h1>
