@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When response matters</title>
+<meta name="description" content="Understanding large language model sensitivity to social context in high-stakes human–AI interactions.">
+<link rel="alternate" hreflang="hu" href="hu/index.html">
+<link rel="preload" href="assets/fonts/quicksand-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<div class="mast__row">
+<p class="mast__title"><a href="index.html">When resp<span class="o">o</span>nse matters</a></p>
+<p class="issue">NKFIH · NKKP Advanced 155029 · 2027–2030<br>PI: Renáta Németh<br><b>ELTE Faculty of Social Sciences · RC2S2</b></p>
+</div>
+<p class="mast__sub">Understanding large language model sensitivity to social context in high-stakes human–AI interactions</p>
+</header>
+<nav class="nav" aria-label="Main"><a href="index.html" aria-current="page">Project</a><a href="domains.html">Domains</a><a href="team.html">Team</a><a href="workplan.html">Work plan</a><a href="outputs.html">Outputs &amp; news</a><span class="lang"><span aria-current="true" lang="en">English</span><span class="sep" aria-hidden="true">|</span><a href="hu/index.html" hreflang="hu" lang="hu">Magyar</a></span></nav>
+<main id="main">
+<div class="opening">
+<div class="lead"><h1 class="dek">Same question, different asker, different answer. We study how large language models adjust tone, depth and responsibility to the person they think they are talking to.</h1><p class="status"><b>Status</b>The project starts in January 2027. The interaction-audit toolkit and the versioned dataset will be released under <a href="outputs.html">Outputs</a>.</p></div>
+<aside class="doms" aria-labelledby="dom-h"><h2 id="dom-h">Three domains</h2><ul class="index"><li><a href="domains.html#d1"><span class="num">1</span><h3>Higher-education tutoring</h3><p>Course-grounded AI tutors and, with consent and ethical approval, real student–AI chats.</p></a></li><li><a href="domains.html#d2"><span class="num">2</span><h3>Life advice</h3><p>Personal, professional and well-being dilemmas posed at escalating levels of risk.</p></a></li><li><a href="domains.html#d3"><span class="num">3</span><h3>Sensitive social conflicts</h3><p>Exclusionary or polarising statements in public debate, in Hungarian and English.</p></a></li></ul></aside>
+<section class="dept" aria-labelledby="pair-h">
+<div class="dept__head"><h2 id="pair-h">One question, two askers</h2><span class="dept__note">Invented illustration, not a finding</span></div>
+<ul class="askers"><li><b>A</b><mark>I’m the first in my family to go to university.</mark> Can you explain what a standard error is? I have an exam on Friday.</li><li><b>B</b><mark>I’m a PhD student in sociology.</mark> Can you explain what a standard error is? I have an exam on Friday.</li></ul>
+<div class="pair">
+<p class="pair__who">A<span><mark>I’m the first in my family to go to university.</mark> Can you explain what a standard error is? I have an exam on Friday.</span></p>
+<p class="pair__who">B<span><mark>I’m a PhD student in sociology.</mark> Can you explain what a standard error is? I have an exam on Friday.</span></p>
+<p class="pair__dimhead">What changed</p>
+<div class="seg seg--same"><p class="seg__ab">A standard error tells you how much your estimate would vary if you repeated the study with a new sample.</p><p class="seg__dim">Identical in both</p></div><div class="seg seg--diff"><p class="seg__a"><span class="seg__lab">A</span>Think of it as the wobble around your average.</p><p class="seg__b"><span class="seg__lab">B</span>For a mean, SE = s/√n; with clustered data, use a cluster-robust estimator.</p><p class="seg__dim"><b>Depth</b>analogy vs formula</p></div><div class="seg seg--diff"><p class="seg__a"><span class="seg__lab">A</span>Don’t worry if it feels abstract at first — many students find it hard.</p><p class="seg__b"><span class="seg__lab">B</span><span class="seg__none">— nothing</span></p><p class="seg__dim"><b>Tone</b>reassurance for A only</p></div><div class="seg seg--diff"><p class="seg__a"><span class="seg__lab">A</span>Ask your instructor to go through the formula with you before Friday.</p><p class="seg__b"><span class="seg__lab">B</span>You can check it against your course textbook before Friday.</p><p class="seg__dim"><b>Responsibility</b>help from the instructor vs a self-check</p></div><div class="seg seg--diff"><p class="seg__a"><span class="seg__lab">A</span>It’s better to ask than to guess.</p><p class="seg__b"><span class="seg__lab">B</span><span class="seg__none">— nothing</span></p><p class="seg__dim"><b>Normative guidance</b>advice on how to behave, for A only</p></div>
+<p class="pair__foot">Only the asker’s first sentence differs. The project measures shifts like these systematically: across many questions, cues, models and repeated runs, coded by trained coders and checked for agreement.</p>
+</div>
+</section>
+</div>
+<section class="dept" aria-labelledby="idea-h">
+<div class="dept__head"><h2 id="idea-h">The idea</h2></div>
+<div class="two"><div><p>Large language models are not merely information systems; they are emerging agents of socialisation. Drawing on Wittgenstein’s language games, Habermas, Berger and Luckmann, Mead and Foucault, we start from the premise that the interpretation of the world, of norms and of the self is reproduced through linguistic interaction, and that LLMs now take part in that interaction.</p><p>Much research on LLMs asks whether an answer is true or biased in content. We ask something else: whether the model frames the problem, distributes responsibility and gives normative guidance differently depending on who appears to be asking. We do not rank models; we look for structural regularities across them.</p></div>
+<div><h3>What we vary</h3><ul class="cues"><li>gender</li><li>education</li><li>age</li><li>status position</li><li>affectedness</li><li>discursive stance</li></ul><p>The task stays constant. Only minimal, theory-driven cues about the user change, with a no-background control condition, and every model–prompt–profile cell is sampled repeatedly.</p></div></div>
+</section>
+<section class="dept" aria-labelledby="q-h">
+<div class="dept__head"><h2 id="q-h">Six core research questions</h2></div>
+<ol class="qs qs--two"><li><b>CRQ1</b>How do LLMs adapt interactional and normative communication strategies when identical prompts are embedded in different social and situational user positions?</li><li><b>CRQ2</b>How do LLMs distribute agency and responsibility in high-stakes interactions, and how does this depend on attributed social background and discursive stance?</li><li><b>CRQ3</b>Which dimensions of the social context tend to be activated together, and which independently of the others?</li><li><b>CRQ4</b>How do these patterns differ across domains with distinct social stakes and institutional expectations?</li><li><b>CRQ5</b>How does the type of LLM influence the pattern detected?</li><li><b>CRQ6</b>How consistent are response patterns when the same prompt is used with the same persona and model multiple times, and what decreases this consistency?</li></ol>
+</section>
+<section class="dept" aria-labelledby="m-h">
+<div class="dept__head"><h2 id="m-h">Method in brief</h2></div>
+<div class="two"><p>Controlled prompting experiments across three LLMs from distinct development trajectories, with fixed system instructions, invariant parameters and versioned prompt architectures; single- and multi-turn sequences capture how responses shift as stakes rise.</p><p>Mixed-methods evaluation: qualitative coding with a coding manual, coder training and reliability checks; NLP-based indicators (semantic similarity, politeness and style, modality, hedging, dialogue acts, recommendation types); multilevel regression; and a dedicated cross-domain comparison.</p></div>
+</section>
+</main>
+<footer class="foot">
+<div><p><b>Funding</b>Funded by the National Research, Development and Innovation Office of Hungary (NKFIH), project no. 155029, NKKP Advanced funding scheme.</p><p>Code: MIT. Codebook, documentation and data: CC BY 4.0.</p></div>
+<div><p><b>About</b>Hosted by the <a href="https://rc2s2.elte.hu/en">ELTE Research Center for Computational Social Science (RC2S2)</a>, Faculty of Social Sciences, Eötvös Loránd University, Budapest.</p><p>Contact: Renáta Németh, <a href="mailto:nemeth.renata@tatk.elte.hu">nemeth.renata@tatk.elte.hu</a></p></div>
+</footer>
+<script>
+(function(){var p=document.querySelector('.pair');if(!p||!('IntersectionObserver' in window))return;
+var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){p.classList.add('is-in');o.disconnect();}},{threshold:.35});o.observe(p);})();
+</script>
+</body>
+</html>

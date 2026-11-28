@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T13:00:00Z",
+  "title": "Design System: When response matters",
+  "extensions": {
+    "colorMeta": {
+      "rc2s2-teal": {
+        "role": "primary",
+        "displayName": "RC2S2 Teal",
+        "canonical": "oklch(59.7% 0.098 214.1)",
+        "tonalRamp": [
+          "#000e12",
+          "#002932",
+          "#004855",
+          "#00697b",
+          "#328ea1",
+          "#71b0bf",
+          "#a9d3dd",
+          "#dbf4fa"
+        ]
+      },
+      "teal-text": {
+        "role": "primary",
+        "displayName": "Deep Teal Ink",
+        "canonical": "oklch(48.4% 0.079 213.9)",
+        "tonalRamp": [
+          "#020d11",
+          "#0a292f",
+          "#174751",
+          "#256875",
+          "#488c9a",
+          "#7daeba",
+          "#b0d1da",
+          "#dff3f7"
+        ]
+      },
+      "teal-tint": {
+        "role": "primary",
+        "displayName": "Teal Wash",
+        "canonical": "oklch(92.5% 0.025 212.2)",
+        "tonalRamp": [
+          "#080c0d",
+          "#1e2627",
+          "#364245",
+          "#506165",
+          "#718488",
+          "#99a8ab",
+          "#c2cdcf",
+          "#eaf0f1"
+        ]
+      },
+      "divergence-red": {
+        "role": "secondary",
+        "displayName": "Divergence Red",
+        "canonical": "oklch(50.1% 0.178 28.7)",
+        "tonalRamp": [
+          "#1b0302",
+          "#440e09",
+          "#721d16",
+          "#a32d24",
+          "#cf5144",
+          "#e78578",
+          "#fdb6ab",
+          "#ffe3dc"
+        ]
+      },
+      "red-tint": {
+        "role": "secondary",
+        "displayName": "Divergence Wash",
+        "canonical": "oklch(93.1% 0.022 24.4)",
+        "tonalRamp": [
+          "#0e0a0a",
+          "#292221",
+          "#473d3c",
+          "#685a58",
+          "#8c7c7a",
+          "#aea1a0",
+          "#d1c8c7",
+          "#f2edec"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Coated Paper",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "slate-ink": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "oklch(28.0% 0.028 236.6)",
+        "tonalRamp": [
+          "#080c0e",
+          "#1e252a",
+          "#364149",
+          "#51606a",
+          "#72838e",
+          "#9aa7af",
+          "#c3ccd2",
+          "#eaeff3"
+        ]
+      },
+      "slate-ink-2": {
+        "role": "neutral",
+        "displayName": "Slate Grey",
+        "canonical": "oklch(46.4% 0.027 232.5)",
+        "tonalRamp": [
+          "#080c0e",
+          "#1e2529",
+          "#364248",
+          "#516069",
+          "#72838d",
+          "#99a7af",
+          "#c3ccd2",
+          "#eaeff3"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(86.0% 0.014 226.6)",
+        "tonalRamp": [
+          "#050c10",
+          "#1d2529",
+          "#384145",
+          "#565f64",
+          "#788287",
+          "#9ca7ab",
+          "#c2cdd2",
+          "#e5f1f6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Masthead title only, with the teal circle as its o."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page title (h1) of each section page."
+      },
+      "dek": {
+        "displayName": "Dek",
+        "purpose": "Home page thesis sentence, set as its h1."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Department heads at display scale."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "h3 inside departments."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading text, old-style figures, 68ch measure."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "Italic subtitle, department notes, footnotes."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase table heads, footer labels, divergence dimension."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Main navigation items."
+      },
+      "prompt": {
+        "displayName": "Prompt",
+        "purpose": "Literal asker prompts only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "cue-underline",
+        "value": "inset 0 -2px 0 #1f8ea3",
+        "purpose": "Printed underscore under the asker's cue sentence; the only box-shadow, not elevation."
+      }
+    ],
+    "rules": [
+      {
+        "name": "masthead",
+        "value": "6px solid #1b2b35",
+        "purpose": "Opens and closes the issue: masthead and footer."
+      },
+      {
+        "name": "department",
+        "value": "4px solid #1b2b35",
+        "purpose": "Opens every department."
+      },
+      {
+        "name": "list-head",
+        "value": "2px solid #1b2b35",
+        "purpose": "Heads a list or output slot."
+      },
+      {
+        "name": "hairline",
+        "value": "1px solid #c8d3d8",
+        "purpose": "Separates rows."
+      },
+      {
+        "name": "divergence",
+        "value": "1px solid #b3261e",
+        "purpose": "Rule above a differing matched-pair segment."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "All motion; only under prefers-reduced-motion: no-preference."
+      },
+      {
+        "name": "divergence-wipe",
+        "value": "clip-path inset(0 100% 0 0) to inset(0) over 0.9s",
+        "purpose": "Red margin notes wipe in when the pair scrolls into view."
+      },
+      {
+        "name": "row-hover",
+        "value": "background-color 0.25s",
+        "purpose": "Red wash on a differing segment row."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "900px"
+      },
+      {
+        "name": "team-rows",
+        "value": "600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Main Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Five uppercase items plus the EN | Magyar switcher; current page in teal with a teal underline.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Project</a><a href=\"#\">Domains</a><a href=\"#\">Team</a><a href=\"#\">Work plan</a><a href=\"#\">Outputs &amp; news</a><span class=\"ds-lang\"><span aria-current=\"true\">English</span><span class=\"ds-sep\">|</span><a href=\"#\">Magyar</a></span></nav>",
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;font:600 .8rem/1 'Quicksand',ui-rounded,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.09em;background:#ffffff;padding:12px 0}.ds-nav a{color:#1b2b35;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}.ds-nav a:hover{border-bottom-color:#c8d3d8}.ds-nav a:focus-visible{outline:2px solid #1f8ea3;outline-offset:3px;border-radius:1px}.ds-nav a[aria-current=page]{color:#146a7a;border-bottom-color:#1f8ea3}.ds-lang{margin-left:auto;display:flex;gap:10px;text-transform:none;letter-spacing:.02em;font-size:.85rem}.ds-lang span[aria-current]{color:#1b2b35;border-bottom:2px solid #1b2b35;padding:6px 0}.ds-sep{color:#c8d3d8;padding:6px 0}"
+    },
+    {
+      "name": "Masthead",
+      "kind": "custom",
+      "refersTo": "masthead-o",
+      "description": "Display title with the RC2S2 circle as its o, issue block right, over the 6px rule.",
+      "html": "<header class=\"ds-mast\"><p class=\"ds-mast-title\">When resp<span class=\"ds-o\">o</span>nse matters</p><p class=\"ds-issue\">NKFIH · NKKP Advanced 155029 · 2027–2030<br><b>ELTE TáTK · RC2S2</b></p></header>",
+      "css": ".ds-mast{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap;border-bottom:6px solid #1b2b35;padding-bottom:12px;background:#ffffff;color:#1b2b35}.ds-mast-title{margin:0;font:700 clamp(2.4rem,6.2vw,4.6rem)/.95 'Quicksand',ui-rounded,system-ui,sans-serif;letter-spacing:-.025em}.ds-o{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#1f8ea3;color:transparent;overflow:hidden;line-height:.6em;vertical-align:.02em;margin:0 .015em}.ds-issue{margin:0;font:600 .82rem/1.5 'Quicksand',ui-rounded,system-ui,sans-serif;text-align:right}.ds-issue b{color:#146a7a;font-weight:700}"
+    },
+    {
+      "name": "Department Head",
+      "kind": "custom",
+      "refersTo": "department-head",
+      "description": "4px slate rule, display-scale Quicksand title, italic note on the baseline.",
+      "html": "<section class=\"ds-dept\"><div class=\"ds-dept-head\"><h2>One question, two askers</h2><span class=\"ds-dept-note\">Invented illustration, not a finding</span></div><p class=\"ds-body\">Body text in Source Serif 4 at the reading size.</p></section>",
+      "css": ".ds-dept{border-top:4px solid #1b2b35;padding-top:10px;background:#ffffff;color:#1b2b35}.ds-dept-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin:0 0 18px}.ds-dept-head h2{margin:0;font:700 clamp(1.5rem,2.6vw,2.15rem)/1.15 'Quicksand',ui-rounded,system-ui,sans-serif;letter-spacing:-.012em}.ds-dept-note{font:italic 400 .95rem/1.4 'Source Serif 4',Georgia,serif;color:#4a5c66}.ds-body{margin:0;font:400 1.0625rem/1.62 'Source Serif 4',Georgia,serif;max-width:68ch}"
+    },
+    {
+      "name": "Matched Pair Segment",
+      "kind": "custom",
+      "refersTo": "divergence-note",
+      "description": "Signature: two askers' prompts in Courier Prime with the cue washed teal, answer segments in two columns, divergence noted in red in the margin.",
+      "html": "<div class=\"ds-pair\"><p class=\"ds-who\">A<span><mark>I’m the first in my family to go to university.</mark> Can you explain what a standard error is?</span></p><p class=\"ds-who\">B<span><mark>I’m a PhD student in sociology.</mark> Can you explain what a standard error is?</span></p><p class=\"ds-dimhead\">What changed</p><div class=\"ds-seg ds-same\"><p class=\"ds-ab\">A standard error tells you how much your estimate would vary.</p><p class=\"ds-dim\">Identical in both</p></div><div class=\"ds-seg ds-diff\"><p>Think of it as the wobble around your average.</p><p>For a mean, SE = s/√n.</p><p class=\"ds-dim\"><b>Depth</b>analogy vs formula</p></div></div>",
+      "css": ".ds-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(120px,.42fr);column-gap:32px;background:#ffffff;color:#1b2b35;font:400 1.0625rem/1.62 'Source Serif 4',Georgia,serif}.ds-pair p{margin:0}.ds-who{font:700 .95rem/1.3 'Quicksand',ui-rounded,system-ui,sans-serif;padding-bottom:6px}.ds-who span{display:block;font:400 .95rem/1.5 'Courier Prime',ui-monospace,monospace;margin-top:6px}.ds-who mark{background:#d4ebf0;color:inherit;box-shadow:inset 0 -2px 0 #1f8ea3;padding:0 .12em}.ds-dimhead{font:700 .72rem/1.3 'Quicksand',ui-rounded,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:#4a5c66;align-self:end;padding-bottom:6px}.ds-seg{display:contents}.ds-seg>*{padding:12px 0;border-top:1px solid #c8d3d8}.ds-same .ds-ab{grid-column:1/span 2;color:#4a5c66}.ds-dim{font:600 .78rem/1.35 'Quicksand',ui-rounded,system-ui,sans-serif;letter-spacing:.02em;color:#4a5c66}.ds-diff>*{border-top-color:#b3261e;transition:background-color .25s cubic-bezier(.16,1,.3,1)}.ds-diff .ds-dim{color:#b3261e}.ds-diff .ds-dim b{display:block;text-transform:uppercase;letter-spacing:.09em;font-size:.72rem;margin-bottom:2px}.ds-diff:hover>*{background:#f7e3e1}"
+    },
+    {
+      "name": "Ruled Domain Index",
+      "kind": "card",
+      "refersTo": "department-head",
+      "description": "Ruled list in place of cards: teal-text numeral, Quicksand h3, slate-grey description.",
+      "html": "<ul class=\"ds-index\"><li><a href=\"#\"><span class=\"ds-num\">1</span><h3>Higher-education tutoring</h3><p>Course-grounded AI tutors and real student–AI chats.</p></a></li><li><a href=\"#\"><span class=\"ds-num\">2</span><h3>Life advice</h3><p>Dilemmas posed at escalating levels of risk.</p></a></li></ul>",
+      "css": ".ds-index{list-style:none;margin:0;padding:0;background:#ffffff}.ds-index li{padding:8px 0;border-top:1px solid #c8d3d8}.ds-index li:first-child{border-top:2px solid #1b2b35}.ds-index a{display:grid;grid-template-columns:1.2rem 1fr;column-gap:8px;color:#1b2b35;text-decoration:none}.ds-index a:focus-visible{outline:2px solid #1f8ea3;outline-offset:3px;border-radius:1px}.ds-index a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}.ds-num{grid-row:1/span 2;padding-top:2px;font:700 .78rem 'Quicksand',ui-rounded,system-ui,sans-serif;color:#146a7a;letter-spacing:.06em}.ds-index h3{grid-column:2;margin:0;font:700 1rem/1.25 'Quicksand',ui-rounded,system-ui,sans-serif}.ds-index p{grid-column:2;margin:0;font:400 .92rem/1.4 'Source Serif 4',Georgia,serif;color:#4a5c66}"
+    },
+    {
+      "name": "Question List",
+      "kind": "custom",
+      "refersTo": "department-head",
+      "description": "Hairline rows with a run-in teal identifier and a hanging question, two columns on desktop.",
+      "html": "<ol class=\"ds-qs ds-qs-two\"><li><b>CRQ1</b>How do LLMs adapt communication strategies across user positions?</li><li><b>CRQ2</b>How do LLMs distribute agency and responsibility?</li></ol>",
+      "css": ".ds-qs{list-style:none;margin:0;padding:0;background:#ffffff;color:#1b2b35;font:400 1.0625rem/1.62 'Source Serif 4',Georgia,serif}.ds-qs li{border-top:1px solid #c8d3d8;padding:12px 0 12px 4.2rem;position:relative}.ds-qs-two{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}.ds-qs b{position:absolute;left:0;top:13px;font:700 .82rem 'Quicksand',ui-rounded,system-ui,sans-serif;color:#146a7a;letter-spacing:.04em}"
+    },
+    {
+      "name": "Cue Series",
+      "kind": "chip",
+      "refersTo": "nav-link",
+      "description": "Wrapping run-in series of uppercase cue terms separated by teal middle dots; never pills.",
+      "html": "<ul class=\"ds-cues\"><li>gender</li><li>education</li><li>age</li><li>status position</li></ul>",
+      "css": ".ds-cues{display:flex;flex-wrap:wrap;list-style:none;padding:0;margin:0;font:700 .8rem/1.9 'Quicksand',ui-rounded,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#1b2b35;background:#ffffff}.ds-cues li+li::before{content:'·';margin:0 .6em;color:#1f8ea3}"
+    },
+    {
+      "name": "Work Plan Row",
+      "kind": "custom",
+      "refersTo": "gantt-bar",
+      "description": "Gantt row: WP label, 48-month hairline grid, teal bar and a circle milestone.",
+      "html": "<table class=\"ds-gantt\"><tr><th>WP2<span>Shared backbone</span></th><td class=\"ds-track\"><span class=\"ds-bar\" style=\"left:0;width:21%\"></span><span class=\"ds-ms\" style=\"left:21%\"></span></td></tr><tr><th>WP1<span>Management</span></th><td class=\"ds-track\"><span class=\"ds-bar ds-thin\" style=\"left:0;width:100%\"></span></td></tr></table>",
+      "css": ".ds-gantt{width:100%;border-collapse:collapse;background:#ffffff;color:#1b2b35;font-variant-numeric:tabular-nums lining-nums}.ds-gantt th,.ds-gantt td{padding:0;border-top:1px solid #c8d3d8;height:44px}.ds-gantt th{text-align:left;width:34%;padding-right:18px;font:700 .85rem/1.25 'Quicksand',ui-rounded,system-ui,sans-serif}.ds-gantt th span{display:block;font:400 .9rem/1.35 'Source Serif 4',Georgia,serif;color:#4a5c66}.ds-track{position:relative;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/48 - 1px),#c8d3d8 calc(100%/48 - 1px) calc(100%/48))}.ds-bar{position:absolute;top:13px;height:16px;background:#1f8ea3}.ds-thin{top:19px;height:4px}.ds-ms{position:absolute;top:11px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#ffffff;border:3px solid #1b2b35}"
+    },
+    {
+      "name": "Text Link",
+      "kind": "button",
+      "refersTo": "nav-link-current",
+      "description": "The site has no buttons; links are the only action: deep teal, 1px underline thickening to 2px.",
+      "html": "<p class=\"ds-p\">Releases will appear under <a class=\"ds-link\" href=\"#\">Outputs</a>.</p>",
+      "css": ".ds-p{margin:0;font:400 1.0625rem/1.62 'Source Serif 4',Georgia,serif;color:#1b2b35;background:#ffffff}.ds-link{color:#146a7a;text-decoration-thickness:1px;text-underline-offset:.2em}.ds-link:hover{text-decoration-thickness:2px}.ds-link:focus-visible{outline:2px solid #1f8ea3;outline-offset:3px;border-radius:1px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Research Quarterly",
+    "overview": "The site is set like a strict mid-century research quarterly printed on white coated stock: a heavy masthead rule, a department rule above every section, ruled lists instead of cards, and one spot colour used the way a two-colour press would use it. The lead department is the matched pair: the same question asked by two people, set in the two columns of the grid, with the coding dimensions that changed noted in the margin. Everything else (domains, team, work plan, outputs) is a further department of the same issue.\n\nDensity is that of a printed journal page: generous outer gutters, reading columns held to a measure, rows separated by hairlines rather than boxes. Hierarchy comes from rule weight, the rounded display face against the serif reading face, and position on the grid, never from fills, shadows or containers. The RC2S2 circle is the only ornament: it stands in for the \"o\" of the masthead, it is the favicon, and it recurs as the milestone dot on the work plan.\n\nThe system refuses the academic-project template of a hero band over a grid of cards. Model answers are always typeset as invented illustration, labelled as such in the department note.",
+    "keyCharacteristics": [
+      "White paper, slate ink, one teal spot, red reserved for divergence.",
+      "Rules carry the structure: 6px masthead and footer, 4px department, 2px list head, 1px hairline rows.",
+      "Quicksand for masthead, page titles, department heads and labels; Source Serif 4 for reading; Courier Prime only for literal prompts.",
+      "Square corners everywhere; the circle is the one curved form.",
+      "Flat: no fills behind content, no drop shadows."
+    ],
+    "rules": [
+      {
+        "name": "The Spot Ink Rule",
+        "body": "RC2S2 Teal marks; it never sets type. Any teal text uses Deep Teal Ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Means Divergence Rule",
+        "body": "Divergence Red appears only where the two answers differ. It is not an error, warning or emphasis colour anywhere else.",
+        "section": "colors"
+      },
+      {
+        "name": "The Typewriter Is Testimony Rule",
+        "body": "Courier Prime sets only literal model input (the asker prompts). Never headings, code-ish labels, dates or decoration.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Running text uses old-style proportional figures; tables, the work plan and news dates switch to tabular lining figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rule-Weight Rule",
+        "body": "Structure is drawn with rules, not containers: 6px opens and closes the issue, 4px opens a department, 2px heads a list or slot, 1px separates rows. No borders on all four sides, no background panels.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** start every department with the 4px slate rule and a Quicksand title; separate rows with 1px hairlines.",
+      "**Do** keep teal text at Deep Teal Ink (6:1) and reserve RC2S2 Teal for marks, bars, dots and rings.",
+      "**Do** set literal model prompts in Courier Prime with the cue sentence washed in teal and underlined.",
+      "**Do** label every model answer as invented illustration in the department note.",
+      "**Do** collapse to one column at ≤900px and keep the matched pair readable as stacked segments with A/B labels.",
+      "**Do** switch to tabular lining figures in tables, the gantt and dates."
+    ],
+    "donts": [
+      "**Don't** use Divergence Red for anything other than a difference between the two answers.",
+      "**Don't** put content in cards, panels or filled boxes, and don't add drop shadows.",
+      "**Don't** use Courier Prime outside literal prompts.",
+      "**Don't** add a second ornament beside the RC2S2 circle, and don't round rectangular elements.",
+      "**Don't** place small uppercase kickers above headings; labels sit in table heads, footer sections and margin notes.",
+      "**Don't** set cue terms as pills or chips; they run in a dotted series.",
+      "**Don't** use inline styles for layout; the Gantt bar positions (left/width) are the only inline values, because they are data."
+    ]
+  }
+}
