@@ -6,6 +6,10 @@ This is the project's public repo (GitHub Pages site in `docs/`). Never commit p
 
 Raw research data (the conversations) never goes into this repo.
 
+### Working rules
+
+The team's rules are in `SZABALYOK.md`. Never commit or push to `main`: work on a branch and open a pull request (`gh pr create`); `main` is protected. The site's editable content is in `tartalom/` (`hirek.md`, `csapat.md`; both languages in every entry); other page text is in `scripts/gen_site.py`. The HTML in `docs/` is generated and gitignored: never edit it by hand; run `python3 scripts/gen_site.py docs` to preview locally. GitHub Actions regenerates and deploys the site on every merge to `main`.
+
 ### Research log (`naplo/`)
 
 When a methodological decision is made in a conversation (sampling, coding scheme, model choice, analysis steps, or a change to any of these), offer to record it in `naplo/` as a new file `YYYY-MM-DD-short-title.md`, following the template in `naplo/README.md`, in Hungarian. Always fill in who decided (names and roles, as the researcher states them; ask if unclear) and who wrote the entry (you, and who asked). Never rewrite an existing entry: a changed decision gets a new entry that links the old one. No personal data, data excerpts or KEAB matters in the log; those go to the private `keab` repo.

@@ -110,6 +110,42 @@ var o=new IntersectionObserver(function(e){{if(e[0].isIntersecting){{p.classList
 </html>
 '''
 
+
+# ---------- editable content (tartalom/*.md) ----------
+CONTENT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tartalom")
+
+def md_inline(s):
+    """Plain text with [label](url) links -> HTML."""
+    s = s.strip().replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return _re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', s)
+
+def md_sections(name, keys):
+    """Read tartalom/<name>: one '## heading' per item, then 'Key: value' lines. Fenced examples are skipped."""
+    path = os.path.join(CONTENT, name)
+    items, cur, fence = [], None, False
+    for n, line in enumerate(open(path, encoding="utf-8"), 1):
+        line = line.rstrip("\n")
+        if line.startswith("```"):
+            fence = not fence; continue
+        if fence:
+            continue
+        if line.startswith("## "):
+            cur = {"": line[3:].strip()}; items.append(cur); continue
+        if cur is None or not line.strip():
+            continue
+        k, sep, v = line.partition(":")
+        if not sep or k.strip() not in keys:
+            sys.exit(f"{name}, {n}. sor: ismeretlen sor (várt kulcsok: {', '.join(keys)}): {line}")
+        cur[k.strip()] = v.strip()
+    for it in items:
+        missing = [k for k in keys if k not in it]
+        if missing:
+            sys.exit(f"{name}, „{it['']}”: hiányzik: {', '.join(missing)}")
+    return items
+
+TEAM_KEYS = ["Név angolul", "Beosztás", "Beosztás angolul", "Szerep", "Szerep angolul"]
+NEWS_KEYS = ["Magyarul", "Angolul"]
+
 # ---------- page bodies ----------
 PAIR = {
  "en": dict(
@@ -292,28 +328,13 @@ def domains_body(lang):
 def team_body(lang):
     if lang == "en":
         h1 = "The team"; cols = ("Name", "Position", "Role in the project")
-        rows = [("Renáta Németh", "Professor and Head of the Institute of Empirical Studies", "Principal investigator. Her work covers project management, ethics and quality assurance (WP1), the shared backbone (WP2), cross-domain synthesis (WP6) and dissemination (WP7)."),
-                ("Ildikó Barna", "Professor", "Leads Domain 3 on sensitive social conflicts (WP5) and works on ethics and risk management."),
-                ("Domonkos Sik", "Professor", "Leads Domain 2, life advice (WP4)"),
-                ("Márton Gosztonyi", "Assistant Professor", "Leads Domain 1 on higher-education tutoring (WP3). He also develops the scenario templates and cues about user position."),
-                ("Miklós Szabó", "Associate Professor and Head of Department", "Works on the controlled experiments, coding and analysis for Domain 1 (WP3)."),
-                ("Enikő Virágh", "Postdoctoral researcher and Assistant Professor", "Analyses Domain 3 (WP5) and helps keep the qualitative work coherent across work packages."),
-                ("Dorina Vajda", "PhD student", "Develops life-advice scenarios in which the stakes rise, then codes and analyses their trajectories (WP4)."),
-                ("Árpád Tamási", "PhD student", "Develops the versioned data pipeline (WP1) and prompt architectures (WP2). For higher-education tutoring, he sets up RAG tutoring and works with real student–AI chats (WP3)."),
-                ("PhD student, from September 2029", "PhD student", "Will generate and analyse data for Domain 3 and contribute to the cross-domain synthesis (WP5–6).")]
         note = "All team members are based at the ELTE Faculty of Social Sciences and the Research Center for Computational Social Science (RC2S2)."
     else:
         h1 = "A csapat"; cols = ("Név", "Beosztás", "Szerep a projektben")
-        rows = [("Németh Renáta", "egyetemi tanár, az Empirikus Tanulmányok Intézetének vezetője", "Kutatásvezető. Feladatai közé tartozik a projekt irányítása, az etikai munka és a minőségbiztosítás (WP1), továbbá részt vesz a közös alapok kialakításában (WP2), a területek eredményeinek összegzésében (WP6) és a szakmai kommunikációban (WP7)."),
-                ("Barna Ildikó", "egyetemi tanár", "Az érzékeny társadalmi konfliktusokkal foglalkozó 3. terület vezetője (WP5). Az etikai és kockázatkezelési munkában is részt vesz."),
-                ("Sik Domonkos", "egyetemi tanár", "Az élettanácsokkal foglalkozó 2. terület vezetője (WP4)."),
-                ("Gosztonyi Márton", "adjunktus", "A felsőoktatási tutorálással foglalkozó 1. terület vezetője (WP3). A forgatókönyv-sablonok és a felhasználói helyzetre utaló jelzések kidolgozásában is részt vesz."),
-                ("Szabó Miklós", "egyetemi docens, tanszékvezető", "Az 1. terület kontrollált kísérletein, kódolásán és elemzésén dolgozik (WP3)."),
-                ("Virágh Enikő", "posztdoktori kutató, adjunktus", "A 3. terület elemzését végzi (WP5), és összehangolja a munkacsomagok kvalitatív kutatását."),
-                ("Vajda Dorina", "doktorandusz", "Növekvő kockázatú élettanács-forgatókönyveket készít, majd kódolja és elemzi a válaszok alakulását (WP4)."),
-                ("Tamási Árpád", "doktorandusz", "A verziózott adatfolyamot (WP1) és a promptok felépítését (WP2) fejleszti. A felsőoktatási tutorálásban a RAG-tutor kialakításán és a valódi hallgató–MI beszélgetések feldolgozásán dolgozik (WP3)."),
-                ("doktorandusz, 2029 szeptemberétől", "doktorandusz", "A 3. terület adatainak előállításában és elemzésében, majd a területek eredményeinek összegzésében vesz részt (WP5–6).")]
         note = "A csapat minden tagja az ELTE Társadalomtudományi Karán és a Számítógépes Társadalomtudományi Kutatóközpontban (RC2S2) dolgozik."
+    en = lang == "en"
+    rows = [(md_inline(m["Név angolul"] if en else m[""]), md_inline(m["Beosztás angolul"] if en else m["Beosztás"]), md_inline(m["Szerep angolul"] if en else m["Szerep"]))
+            for m in md_sections("csapat.md", TEAM_KEYS)]
     tr = "".join(f"<tr><td>{a}</td><td class=\"role\">{b}</td><td class=\"work\">{c}</td></tr>" for a, b, c in rows)
     return f'''<h1 class="dek dek--page">{h1}</h1>
 <section class="dept" aria-label="{h1}">
@@ -374,7 +395,6 @@ def outputs_body(lang):
                  ("Publications", "From 2028", "We plan papers on each domain, a synthesis across the domains and a methods paper on interaction-based evaluation.")]
         empty = "No release is available yet."
         nh = "Project news"
-        news = [("2026-11", 'NKFIH selected the project for funding through the ADVANCED_26 call (<a href="https://nkfih.gov.hu/palyazoknak/nkfi-alap/tamogatott-projektek-advanced-26">list of funded projects</a>). Work begins in January 2027.')]
     else:
         h1 = "Kimenetek és hírek"
         oh = "Tervezett kimenetek"
@@ -383,8 +403,8 @@ def outputs_body(lang):
                  ("Publikációk", "2028-tól", "Mindhárom területről külön tanulmányt tervezünk. Készül egy, a területeket összevető szintézis és egy módszertani tanulmány is az interakcióalapú értékelésről.")]
         empty = "Egyelőre egyik sem jelent meg."
         nh = "A projekt hírei"
-        news = [("2026-11", 'Az NKFIH támogatásra érdemesnek ítélte a projektet az ADVANCED_26 pályázaton (<a href="https://nkfih.gov.hu/palyazoknak/nkfi-alap/tamogatott-projektek-advanced-26">támogatott projektek</a>). A munka 2027 januárjában kezdődik.')]
     sl = "".join(f'<div class="slot"><h3>{a}</h3><p class="when">{b}</p><p>{c}</p><p class="empty">{empty}</p></div>' for a, b, c in slots)
+    news = [(it[""], md_inline(it["Angolul" if lang == "en" else "Magyarul"])) for it in md_sections("hirek.md", NEWS_KEYS)]
     nl = "".join(f'<li><time datetime="{d}">{d.replace("-", ". ") + "." if lang == "hu" else d}</time><p class="news__t">{t}</p></li>' for d, t in news)
     return f'''<h1 class="dek dek--page">{h1}</h1>
 <section class="dept" aria-labelledby="o-h"><div class="dept__head"><h2 id="o-h">{oh}</h2></div><div class="slots">{sl}</div></section>

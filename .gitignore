@@ -5,5 +5,9 @@ __pycache__/
 keab/.eszkoz/frissites-cache.json
 .claude/settings.local.json
 
-# A kutatási terv nem nyilvános (csak helyben; a teljes előzmény a keab repó archiv/ bundle-jében)
+# A kutatási terv nem nyilvános (csak helyben)
 kutatasi-terv/
+
+# A projektoldal HTML-oldalait a GitHub Actions generálja (scripts/gen_site.py); helyben: python3 scripts/gen_site.py docs
+docs/*.html
+docs/hu/*.html
