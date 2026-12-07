@@ -1,4 +1,4 @@
-"""A projektoldal (docs/ angol, docs/hu/ magyar) generátora. Futtatás: python3 scripts/gen_site.py docs. Az oldal statikus HTML; ezt csak a két nyelv együtt tartásához használjuk."""
+"""Generator for the project site (docs/ English, docs/hu/ Hungarian). Run: python3 scripts/gen_site.py docs. News and team come from content/*.md; GitHub Actions runs this on every merge to main."""
 import os, sys
 ROOT = sys.argv[1]
 
@@ -111,8 +111,8 @@ var o=new IntersectionObserver(function(e){{if(e[0].isIntersecting){{p.classList
 '''
 
 
-# ---------- editable content (tartalom/*.md) ----------
-CONTENT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tartalom")
+# ---------- editable content (content/*.md) ----------
+CONTENT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "content")
 
 def md_inline(s):
     """Plain text with [label](url) links -> HTML."""
@@ -120,7 +120,7 @@ def md_inline(s):
     return _re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', s)
 
 def md_sections(name, keys):
-    """Read tartalom/<name>: one '## heading' per item, then 'Key: value' lines. Fenced examples are skipped."""
+    """Read content/<name>: one '## heading' per item, then 'Key: value' lines. Fenced examples are skipped."""
     path = os.path.join(CONTENT, name)
     items, cur, fence = [], None, False
     for n, line in enumerate(open(path, encoding="utf-8"), 1):
@@ -135,16 +135,16 @@ def md_sections(name, keys):
             continue
         k, sep, v = line.partition(":")
         if not sep or k.strip() not in keys:
-            sys.exit(f"{name}, {n}. sor: ismeretlen sor (várt kulcsok: {', '.join(keys)}): {line}")
+            sys.exit(f"content/{name}, line {n}: unknown line (expected keys: {', '.join(keys)}): {line}")
         cur[k.strip()] = v.strip()
     for it in items:
         missing = [k for k in keys if k not in it]
         if missing:
-            sys.exit(f"{name}, „{it['']}”: hiányzik: {', '.join(missing)}")
+            sys.exit(f"content/{name}, \"{it['']}\": missing: {', '.join(missing)}")
     return items
 
-TEAM_KEYS = ["Név angolul", "Beosztás", "Beosztás angolul", "Szerep", "Szerep angolul"]
-NEWS_KEYS = ["Magyarul", "Angolul"]
+TEAM_KEYS = ["Name in Hungarian", "Position", "Position in Hungarian", "Role", "Role in Hungarian"]
+NEWS_KEYS = ["English", "Hungarian"]
 
 # ---------- page bodies ----------
 PAIR = {
@@ -333,8 +333,8 @@ def team_body(lang):
         h1 = "A csapat"; cols = ("Név", "Beosztás", "Szerep a projektben")
         note = "A csapat minden tagja az ELTE Társadalomtudományi Karán és a Számítógépes Társadalomtudományi Kutatóközpontban (RC2S2) dolgozik."
     en = lang == "en"
-    rows = [(md_inline(m["Név angolul"] if en else m[""]), md_inline(m["Beosztás angolul"] if en else m["Beosztás"]), md_inline(m["Szerep angolul"] if en else m["Szerep"]))
-            for m in md_sections("csapat.md", TEAM_KEYS)]
+    rows = [(md_inline(m[""] if en else m["Name in Hungarian"]), md_inline(m["Position"] if en else m["Position in Hungarian"]), md_inline(m["Role"] if en else m["Role in Hungarian"]))
+            for m in md_sections("team.md", TEAM_KEYS)]
     tr = "".join(f"<tr><td>{a}</td><td class=\"role\">{b}</td><td class=\"work\">{c}</td></tr>" for a, b, c in rows)
     return f'''<h1 class="dek dek--page">{h1}</h1>
 <section class="dept" aria-label="{h1}">
@@ -404,7 +404,7 @@ def outputs_body(lang):
         empty = "Egyelőre egyik sem jelent meg."
         nh = "A projekt hírei"
     sl = "".join(f'<div class="slot"><h3>{a}</h3><p class="when">{b}</p><p>{c}</p><p class="empty">{empty}</p></div>' for a, b, c in slots)
-    news = [(it[""], md_inline(it["Angolul" if lang == "en" else "Magyarul"])) for it in md_sections("hirek.md", NEWS_KEYS)]
+    news = [(it[""], md_inline(it["English" if lang == "en" else "Hungarian"])) for it in md_sections("news.md", NEWS_KEYS)]
     nl = "".join(f'<li><time datetime="{d}">{d.replace("-", ". ") + "." if lang == "hu" else d}</time><p class="news__t">{t}</p></li>' for d, t in news)
     return f'''<h1 class="dek dek--page">{h1}</h1>
 <section class="dept" aria-labelledby="o-h"><div class="dept__head"><h2 id="o-h">{oh}</h2></div><div class="slots">{sl}</div></section>

@@ -1,6 +1,6 @@
-# A projektoldal: a tartalom/ és a scripts/gen_site.py alapján legenerálja a docs/ oldalait.
-# Pull requestnél csak ellenőriz (lefut-e a generátor), a mainre kerülés után ki is teszi a GitHub Pagesre.
-name: Projektoldal
+# The project website: generates the docs/ pages from content/ with scripts/gen_site.py.
+# On pull requests it only checks that generation succeeds; after a merge to main it also publishes to GitHub Pages.
+name: Website
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: oldal-${{ github.ref }}
+  group: site-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Oldal generálása
+      - name: Generate the site
         run: python3 scripts/gen_site.py docs
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
