@@ -6,3 +6,7 @@ This is the project's public repo (GitHub Pages site in `docs/`). Never commit p
 
 Raw research data (the conversations) never goes into this repo.
 
+### Research log (`naplo/`)
+
+When a methodological decision is made in a conversation (sampling, coding scheme, model choice, analysis steps, or a change to any of these), offer to record it in `naplo/` as a new file `YYYY-MM-DD-short-title.md`, following the template in `naplo/README.md`, in Hungarian. Always fill in who decided (names and roles, as the researcher states them; ask if unclear) and who wrote the entry (you, and who asked). Never rewrite an existing entry: a changed decision gets a new entry that links the old one. No personal data, data excerpts or KEAB matters in the log; those go to the private `keab` repo.
+
