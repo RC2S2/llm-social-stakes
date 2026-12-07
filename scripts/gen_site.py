@@ -342,6 +342,16 @@ def team_body(lang):
 <p class="now">{note}</p>
 </section>'''
 
+MS_KEYS = ["Month", "Milestone", "Milestone in Hungarian", "Reached"]
+START = (2027, 1)  # month 1 of the project
+
+def project_month(today=None):
+    """Fractional project month: 0 = start of January 2027, 48 = end of December 2030.
+    SITE_TODAY=YYYY-MM-DD overrides today's date, for previewing the work plan."""
+    import calendar, datetime
+    d = today or (datetime.date.fromisoformat(os.environ["SITE_TODAY"]) if os.environ.get("SITE_TODAY") else datetime.date.today())
+    return (d.year - START[0]) * 12 + (d.month - START[1]) + (d.day - 1) / calendar.monthrange(d.year, d.month)[1]
+
 def workplan_body(lang):
     wps = [("WP1", 1, 48, "Manage the project and ensure ethics, quality and reproducibility", "A projekt irányítása, valamint az etika, a minőség és a reprodukálhatóság biztosítása"),
            ("WP2", 1, 10, "Design and pilot the shared evaluation framework", "A közös értékelési keret megtervezése és kipróbálása"),
@@ -350,40 +360,49 @@ def workplan_body(lang):
            ("WP5", 31, 40, "Study Domain 3, sensitive social conflicts (HU/EN)", "A 3. terület, az érzékeny társadalmi konfliktusok vizsgálata (HU/EN)"),
            ("WP6", 41, 48, "Compare the domains and finalise the toolkit", "A három terület összevetése és az eszköztár véglegesítése"),
            ("WP7", 1, 48, "Publish the work and communicate the project", "A munka közzététele és a projekt szakmai kommunikációja")]
-    ms = {"en": [("MS1", 6, "The ethics and consent framework is ready"), ("MS2", 10, "The shared framework is ready, including the prompt library, coding manual and analysis scripts"),
-                  ("MS3", 20, "Work on Domain 1 is complete"), ("MS4", 30, "Work on Domain 2 is complete"), ("MS5", 40, "Work on Domain 3 is complete"),
-                  ("MS6", 45, "Comparative modelling across domains is complete"), ("MS7", 48, "The synthesis and toolkit are released, and dissemination is complete")],
-          "hu": [("MS1", 6, "Elkészül az etikai és hozzájárulási keret"), ("MS2", 10, "Elkészül a közös keret, benne a promptkönyvtár, a kódkönyv és az elemző szkriptek"),
-                  ("MS3", 20, "Lezárul az 1. terület munkája"), ("MS4", 30, "Lezárul a 2. terület munkája"), ("MS5", 40, "Lezárul a 3. terület munkája"),
-                  ("MS6", 45, "Elkészül a területek közötti összehasonlító modellezés"), ("MS7", 48, "Megjelenik a szintézis és az eszköztár, lezárul a szakmai kommunikáció") ]}
-    if lang == "en":
+    en = lang == "en"
+    ms = [(it[""], int(it["Month"]), md_inline(it["Milestone"] if en else it["Milestone in Hungarian"]), it["Reached"].strip())
+          for it in md_sections("milestones.md", MS_KEYS)]
+    pm = project_month()
+    pos = min(max(pm, 0), 48) / 48 * 100
+    cur = int(pm) + 1  # current project month, 1-based
+    if en:
         h1 = "Work plan, 2027–2030"; intro = "We first build a common framework, then apply it to the three domains in turn. The final stage compares what we find across them. Project management, reproducibility and communication continue throughout."
-        gh = "When each work package runs"; now = "Month 0 is January 2027, when the project begins. The filled bars show planned work rather than progress to date."
-        msh = "Milestones"; mcols = ("No.", "Month", "Milestone"); years = ["2027", "2028", "2029", "2030"]
+        gh = "When each work package runs"; msh = "Milestones"; mcols = ("No.", "Month", "Milestone", "Reached")
+        today_l = "Today"
+        if pm < 0: now = "The project begins in January 2027 (month 1). The line marks today; filled milestone dots show milestones already reached."
+        elif pm >= 48: now = "The project ended in December 2030. Filled milestone dots show milestones reached."
+        else: now = f"We are in month {cur} of 48. The line marks today; filled milestone dots show milestones already reached."
+        fmt = lambda r: r
     else:
         h1 = "Munkaterv, 2027–2030"; intro = "Először kidolgozzuk a közös keretet, majd sorban mindhárom területen alkalmazzuk. Az utolsó szakaszban összevetjük az eredményeket. A projekt irányítása, a reprodukálhatóság biztosítása és a szakmai kommunikáció mindvégig tart."
-        gh = "A munkacsomagok időzítése"; now = "A projekt 0. hónapja 2027 januárja. A kitöltött sávok a tervezett munkát jelzik, nem az addigi előrehaladást."
-        msh = "Mérföldkövek"; mcols = ("Szám", "Hónap", "Mérföldkő"); years = ["2027", "2028", "2029", "2030"]
+        gh = "A munkacsomagok időzítése"; msh = "Mérföldkövek"; mcols = ("Szám", "Hónap", "Mérföldkő", "Teljesült")
+        today_l = "Ma"
+        if pm < 0: now = "A projekt 2027 januárjában (az 1. hónapban) indul. A függőleges vonal a mai napot jelzi, a kitöltött pontok a már teljesült mérföldköveket."
+        elif pm >= 48: now = "A projekt 2030 decemberében lezárult. A kitöltött pontok a teljesült mérföldköveket jelzik."
+        else: now = f"A 48 hónapból a {cur}. hónapnál tartunk. A függőleges vonal a mai napot jelzi, a kitöltött pontok a már teljesült mérföldköveket."
+        fmt = lambda r: r.replace("-", ". ") + "."
+    years = ["2027", "2028", "2029", "2030"]
+    line = f'<span class="today" style="left:{pos:.3f}%" aria-hidden="true"></span>'
     rows = []
-    for code, s, e, en, hu in wps:
-        name = en if lang == "en" else hu
+    for code, s, e, wen, whu in wps:
+        name = wen if en else whu
         left = (s - 1) / 48 * 100; width = (e - s + 1) / 48 * 100
         thin = " bar--thin" if code in ("WP1", "WP7") else ""
-        mk = "".join(f'<span class="ms" style="left:{m/48*100:.3f}%" title="{n}"></span>' for n, m, _ in ms[lang] if code == "WP1" and False)
-        rows.append(f'<tr><th scope="row">{code}<span>{name}</span></th><td class="track"><span class="bar{thin}" style="left:{left:.3f}%;width:{width:.3f}%" aria-label="M{s}–M{e}"></span>{mk}</td></tr>')
-    msrow = "".join(f'<span class="ms" style="left:{m/48*100:.3f}%" title="{n} · M{m}"></span>' for n, m, _ in ms[lang])
-    rows.append(f'<tr><th scope="row">{msh}</th><td class="track">{msrow}</td></tr>')
+        rows.append(f'<tr><th scope="row">{code}<span>{name}</span></th><td class="track"><span class="bar{thin}" style="left:{left:.3f}%;width:{width:.3f}%" aria-label="M{s}–M{e}"></span>{line}</td></tr>')
+    msrow = "".join(f'<span class="ms{" ms--done" if r else ""}" style="left:{m/48*100:.3f}%" title="{n} · M{m}"></span>' for n, m, _, r in ms)
+    rows.append(f'<tr><th scope="row">{msh}</th><td class="track">{line}{msrow}</td></tr>')
     yrs = "".join(f"<span>{y}</span>" for y in years)
-    mst = "".join(f"<tr><td>{n}</td><td>M{m}</td><td>{d}</td></tr>" for n, m, d in ms[lang])
+    mst = "".join(f'<tr{" class=\"done\"" if r else ""}><td>{n}</td><td>M{m}</td><td>{d}</td><td>{'<span class="check" aria-hidden="true">✓</span> ' + fmt(r) if r else "–"}</td></tr>' for n, m, d, r in ms)
     return f'''<h1 class="dek dek--page">{h1}</h1><p class="col intro">{intro}</p>
 <section class="dept" aria-labelledby="g-h">
 <div class="dept__head"><h2 id="g-h">{gh}</h2></div>
-<table class="gantt"><tbody>{"".join(rows)}<tr class="years"><td></td><td><div class="years__row">{yrs}</div></td></tr></tbody></table>
+<table class="gantt"><tbody>{"".join(rows)}<tr class="years"><td></td><td><div class="years__row">{yrs}<span class="today__label" style="left:{pos:.3f}%">{today_l}</span></div></td></tr></tbody></table>
 <p class="now">{now}</p>
 </section>
 <section class="dept" aria-labelledby="ms-h">
 <div class="dept__head"><h2 id="ms-h">{msh}</h2></div>
-<table class="mstable"><thead><tr><th scope="col">{mcols[0]}</th><th scope="col">{mcols[1]}</th><th scope="col">{mcols[2]}</th></tr></thead><tbody>{mst}</tbody></table>
+<table class="mstable"><thead><tr><th scope="col">{mcols[0]}</th><th scope="col">{mcols[1]}</th><th scope="col">{mcols[2]}</th><th scope="col">{mcols[3]}</th></tr></thead><tbody>{mst}</tbody></table>
 </section>'''
 
 def outputs_body(lang):
