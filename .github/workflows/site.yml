@@ -1,5 +1,6 @@
 # The project website: generates the docs/ pages from content/ with scripts/gen_site.py.
 # On pull requests it only checks that generation succeeds; after a merge to main it also publishes to GitHub Pages.
+# It also runs on the first day of every month, so the work plan's "today" line moves on.
 name: Website
 
 on:
@@ -7,6 +8,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "0 6 1 * *"
 
 permissions:
   contents: read

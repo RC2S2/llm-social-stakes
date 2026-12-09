@@ -136,6 +136,14 @@ h3{font:700 1.3rem/1.25 var(--display);letter-spacing:-.005em;margin:0 0 .5em}
 .gantt .years td{border-top:0;height:auto;padding:6px 0 0}
 .years__row{display:grid;grid-template-columns:repeat(4,1fr);font:700 var(--fs-label) var(--display);color:var(--ink-2)}
 .years__row span{border-left:1px solid var(--ink);padding-left:6px}
+.gantt .ms--done{background:var(--spot)}
+.gantt .today{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--spot-text);z-index:1}
+.gantt .ms{z-index:2}
+.years__row{position:relative}
+.years__row .today__label{position:absolute;top:100%;margin-top:2px;transform:translateX(-50%);border:0;padding:0;color:var(--spot-text);white-space:nowrap}
+.years__row .today__label[style^="left:0.000%"]{transform:none}
+.gantt .years td{padding-bottom:22px}
+.mstable .check{color:var(--spot-text);font-weight:700}
 .now{font:italic 400 .95rem var(--read);color:var(--ink-2);margin-top:10px}
 .mstable{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums lining-nums}
 .mstable td,.mstable th{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-top:1px solid var(--hair)}
