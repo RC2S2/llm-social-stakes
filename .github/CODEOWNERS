@@ -23,7 +23,6 @@
 /openspec/         @arpadtamasi
 
 # Website content: news, team, milestones.
-# ? Renáta has two accounts with access (nemethr321, admin; nemethr123, write). Which one does she use?
 /content/          @nemethr321
 # ? README.md, DESIGN.md (look of the website) and PRODUCT.md (purpose and audience): Renáta or Árpád?
 /README.md         @nemethr321
