@@ -25,6 +25,7 @@ The repository is public. It never contains:
 
 - News is in [`content/news.md`](content/news.md), the team in [`content/team.md`](content/team.md), and interns in [`content/interns.md`](content/interns.md). These files feed the website in both languages and include instructions for adding entries.
 - Every entry is written in English and in Hungarian.
+- While a paper is under review, the website announces neither the paper nor its venue, so reviewers cannot identify the authors. The news item goes up after acceptance.
 - The text of the other pages is in `scripts/gen_site.py`; change it with an AI assistant or ask Árpád.
 - Nobody edits the HTML in `docs/` by hand: GitHub regenerates and publishes the site after every merge to `main`. The PR check reports formatting errors in the content files.
 
