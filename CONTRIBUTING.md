@@ -1,6 +1,6 @@
 # Working together
 
-This repository is the project's public workspace: the project website, the code and the methodological decisions. Over the project's four years, the toolkit, the prompt library, the coding manual and the analysis scripts will be published here openly. Everyone works in it the same way, people and AI assistants alike.
+This repository is the project's public face: the project website and the shared rules. Work in progress (code, interim results, drafts, literature, the research log) lives in the private working repository [RC2S2/llm-social-stakes-work](https://github.com/RC2S2/llm-social-stakes-work), visible to the RC2S2 research group only. Finished results are published openly: when a paper is submitted, its code and data go into an anonymised copy for the reviewers; after acceptance, into a public repository under RC2S2. Everyone works in it the same way, people and AI assistants alike.
 
 The repository's primary language is English. The website is bilingual, so everything shown on it is written in English and Hungarian.
 
@@ -30,4 +30,4 @@ The repository is public. It never contains:
 
 ## 4. Methodological decisions
 
-When the project makes a methodological decision (sampling, coding scheme, model choice, an analysis step), it goes into the [research log](log/README.md), together with who decided and who wrote the entry.
+When the project makes a methodological decision (sampling, coding scheme, model choice, an analysis step), it goes into the research log in the working repository ([RC2S2/llm-social-stakes-work](https://github.com/RC2S2/llm-social-stakes-work), `log/`), together with who decided and who wrote the entry.
