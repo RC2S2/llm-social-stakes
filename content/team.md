@@ -4,28 +4,28 @@ This file feeds the table on the “Team” page, in both languages, in this ord
 
 Each member is one `##` section: the `##` line holds the name in English, followed by the other fields. To add a member, copy an existing section and edit it. A few minutes after the pull request is merged, the change is live.
 
-## Renáta Németh
+## [Renáta Németh](https://rc2s2.elte.hu/en/researcher/renata-nemeth-phd/)
 Name in Hungarian: [Németh Renáta](https://rc2s2.elte.hu/researcher/dr-nemeth-renata/)
 Position: Professor and Head of the Institute of Empirical Studies
 Position in Hungarian: egyetemi tanár, az Empirikus Tanulmányok Intézetének vezetője
 Role: Principal investigator. Her work covers project management, ethics and quality assurance (WP1), the shared backbone (WP2), cross-domain synthesis (WP6) and dissemination (WP7).
 Role in Hungarian: Kutatásvezető. Feladatai közé tartozik a projekt irányítása, az etikai munka és a minőségbiztosítás (WP1), továbbá részt vesz a közös alapok kialakításában (WP2), a területek eredményeinek összegzésében (WP6) és a szakmai kommunikációban (WP7).
 
-## Ildikó Barna
+## [Ildikó Barna](https://rc2s2.elte.hu/en/researcher/ildiko-barna-phd/)
 Name in Hungarian: [Barna Ildikó](https://rc2s2.elte.hu/researcher/dr-barna-ildiko/)
 Position: Professor
 Position in Hungarian: egyetemi tanár
 Role: Leads Domain 3 on sensitive social conflicts (WP5) and works on ethics and risk management.
 Role in Hungarian: Az érzékeny társadalmi konfliktusokkal foglalkozó 3. terület vezetője (WP5). Az etikai és kockázatkezelési munkában is részt vesz.
 
-## Domonkos Sik
+## [Domonkos Sik](https://rc2s2.elte.hu/en/researcher/domonkos-sik-phd/)
 Name in Hungarian: [Sik Domonkos](https://rc2s2.elte.hu/researcher/dr-sik-domonkos/)
 Position: Professor
 Position in Hungarian: egyetemi tanár
 Role: Leads Domain 2, life advice (WP4)
 Role in Hungarian: Az élettanácsokkal foglalkozó 2. terület vezetője (WP4).
 
-## Márton Gosztonyi
+## [Márton Gosztonyi](https://rc2s2.elte.hu/en/researcher/marton-gosztonyi/)
 Name in Hungarian: [Gosztonyi Márton](https://rc2s2.elte.hu/researcher/gosztonyi-marton/)
 Position: Assistant Professor
 Position in Hungarian: adjunktus
@@ -46,14 +46,14 @@ Position in Hungarian: posztdoktori kutató, adjunktus
 Role: Analyses Domain 3 (WP5) and helps keep the qualitative work coherent across work packages.
 Role in Hungarian: A 3. terület elemzését végzi (WP5), és összehangolja a munkacsomagok kvalitatív kutatását.
 
-## Dorina Vajda
+## [Dorina Vajda](https://rc2s2.elte.hu/en/researcher/dorina-vajda/)
 Name in Hungarian: [Vajda Dorina](https://rc2s2.elte.hu/researcher/vajda-dorina/)
 Position: PhD student
 Position in Hungarian: doktorandusz
 Role: Develops life-advice scenarios in which the stakes rise, then codes and analyses their trajectories (WP4).
 Role in Hungarian: Növekvő kockázatú élettanács-forgatókönyveket készít, majd kódolja és elemzi a válaszok alakulását (WP4).
 
-## Árpád Tamási
+## [Árpád Tamási](https://rc2s2.elte.hu/en/researcher/arpad-tamasi/)
 Name in Hungarian: [Tamási Árpád](https://rc2s2.elte.hu/researcher/tamasi-arpad/)
 Position: PhD student
 Position in Hungarian: doktorandusz
