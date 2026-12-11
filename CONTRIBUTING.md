@@ -23,7 +23,7 @@ The repository is public. It never contains:
 
 ## 3. Editing the website
 
-- News is in [`content/news.md`](content/news.md), the team in [`content/team.md`](content/team.md). Both can safely be edited in the browser; each file starts with instructions and a template.
+- News is in [`content/news.md`](content/news.md), the team in [`content/team.md`](content/team.md), and interns in [`content/interns.md`](content/interns.md). These files feed the website in both languages and include instructions for adding entries.
 - Every entry is written in English and in Hungarian.
 - The text of the other pages is in `scripts/gen_site.py`; change it with an AI assistant or ask Árpád.
 - Nobody edits the HTML in `docs/` by hand: GitHub regenerates and publishes the site after every merge to `main`. The PR check reports formatting errors in the content files.

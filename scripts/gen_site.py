@@ -325,21 +325,32 @@ def domains_body(lang):
 </section>''')
     return "\n".join(out)
 
+def team_table(members, lang, cols):
+    en = lang == "en"
+    rows = [(md_inline(m[""] if en else m["Name in Hungarian"]), md_inline(m["Position"] if en else m["Position in Hungarian"]), md_inline(m["Role"] if en else m["Role in Hungarian"]))
+            for m in members]
+    tr = "".join(f"<tr><td>{a}</td><td class=\"role\">{b}</td><td class=\"work\">{c}</td></tr>" for a, b, c in rows)
+    return f'''<table class="team"><thead><tr><th scope="col">{cols[0]}</th><th scope="col">{cols[1]}</th><th scope="col">{cols[2]}</th></tr></thead><tbody>{tr}</tbody></table>'''
+
 def team_body(lang):
     if lang == "en":
         h1 = "The team"; cols = ("Name", "Position", "Role in the project")
         note = "All team members are based at the ELTE Faculty of Social Sciences and the Research Center for Computational Social Science (RC2S2)."
+        interns_heading = "Interns"
     else:
         h1 = "A csapat"; cols = ("Név", "Beosztás", "Szerep a projektben")
         note = "A csapat minden tagja az ELTE Társadalomtudományi Karán és a Számítógépes Társadalomtudományi Kutatóközpontban (RC2S2) dolgozik."
-    en = lang == "en"
-    rows = [(md_inline(m[""] if en else m["Name in Hungarian"]), md_inline(m["Position"] if en else m["Position in Hungarian"]), md_inline(m["Role"] if en else m["Role in Hungarian"]))
-            for m in md_sections("team.md", TEAM_KEYS)]
-    tr = "".join(f"<tr><td>{a}</td><td class=\"role\">{b}</td><td class=\"work\">{c}</td></tr>" for a, b, c in rows)
+        interns_heading = "Gyakornokok"
+    team = team_table(md_sections("team.md", TEAM_KEYS), lang, cols)
+    interns = team_table(md_sections("interns.md", TEAM_KEYS), lang, cols)
     return f'''<h1 class="dek dek--page">{h1}</h1>
 <section class="dept" aria-label="{h1}">
-<table class="team"><thead><tr><th scope="col">{cols[0]}</th><th scope="col">{cols[1]}</th><th scope="col">{cols[2]}</th></tr></thead><tbody>{tr}</tbody></table>
+{team}
 <p class="now">{note}</p>
+</section>
+<section class="dept" aria-labelledby="interns-heading">
+<div class="dept__head"><h2 id="interns-heading">{interns_heading}</h2></div>
+{interns}
 </section>'''
 
 MS_KEYS = ["Month", "Milestone", "Milestone in Hungarian", "Reached"]
