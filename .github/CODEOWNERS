@@ -1,0 +1,34 @@
+# Code owners of the repository.
+#
+# Each area has one owner. The owner decides on changes in the area and merges
+# the pull requests. GitHub requests the owner's review automatically on every
+# pull request that touches the area. The last matching line wins.
+#
+# DRAFT for the team meeting. Lines starting with "# ?" are open questions;
+# delete them once decided.
+
+# Infrastructure: site generator, styles, workflows, rules, assistant setup.
+# Changes here need the owner's approval.
+/.github/          @arpadtamasi
+/scripts/          @arpadtamasi
+/docs/assets/      @arpadtamasi
+/AGENTS.md         @arpadtamasi
+/CLAUDE.md         @arpadtamasi
+/CONTRIBUTING.md   @arpadtamasi
+/.claude/          @arpadtamasi
+/.agents/          @arpadtamasi
+/.codex/           @arpadtamasi
+/.impeccable/      @arpadtamasi
+# ? Is openspec/ (specs and change proposals for code and website) infrastructure, owned by Árpád?
+/openspec/         @arpadtamasi
+
+# Website content: news, team, milestones.
+/content/          @nemethr321
+# ? README.md, DESIGN.md (look of the website) and PRODUCT.md (purpose and audience): Renáta or Árpád?
+/README.md         @nemethr321
+/DESIGN.md         @arpadtamasi
+/PRODUCT.md        @nemethr321
+
+# Work package folders and the research log are in the private working
+# repository, RC2S2/llm-social-stakes-work, which has its own CODEOWNERS
+# (WP3 Márton, WP4 Dorina, WP5 Ildikó).
