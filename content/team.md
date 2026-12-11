@@ -4,6 +4,8 @@ This file feeds the table on the “Team” page, in both languages, in this ord
 
 Each member is one `##` section: the `##` line holds the name in English, followed by the other fields. To add a member, copy an existing section and edit it. A few minutes after the pull request is merged, the change is live.
 
+Interns are listed separately in `interns.md`.
+
 ## [Renáta Németh](https://rc2s2.elte.hu/en/researcher/renata-nemeth-phd/)
 Name in Hungarian: [Németh Renáta](https://rc2s2.elte.hu/researcher/dr-nemeth-renata/)
 Position: Professor and Head of the Institute of Empirical Studies

@@ -10,7 +10,7 @@ The repo's primary language is English: write files, commit messages, pull reque
 
 ### Working rules
 
-The team's rules are in `CONTRIBUTING.md`. Never commit or push to `main`: work on a branch and open a pull request (`gh pr create`); `main` is protected. The site's editable content is in `content/` (`news.md`, `team.md`; English and Hungarian in every entry); other page text is in `scripts/gen_site.py`. The HTML in `docs/` is generated and gitignored: never edit it by hand; run `python3 scripts/gen_site.py docs` to preview locally. GitHub Actions regenerates and deploys the site on every merge to `main`.
+The team's rules are in `CONTRIBUTING.md`. Never commit or push to `main`: work on a branch and open a pull request (`gh pr create`); `main` is protected. The site's editable content is in `content/` (`news.md`, `team.md`, `interns.md`; English and Hungarian in every entry); other page text is in `scripts/gen_site.py`. The HTML in `docs/` is generated and gitignored: never edit it by hand; run `python3 scripts/gen_site.py docs` to preview locally. GitHub Actions regenerates and deploys the site on every merge to `main`.
 
 ### Research log (`log/`)
 
