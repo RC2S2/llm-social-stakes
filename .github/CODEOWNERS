@@ -29,14 +29,6 @@
 /DESIGN.md         @arpadtamasi
 /PRODUCT.md        @nemethr321
 
-# Research log: no owner in this file. Each entry is owned by the leader of the
-# work package the decision belongs to (the "Decided by" line), whose approval
-# the entry needs: WP1, WP2, WP6, WP7 Renáta; WP3 Márton; WP4 Domonkos; WP5 Ildikó.
-# ? Should the template (log/README.md) have an owner, e.g. Renáta as PI?
-# /log/README.md   @nemethr321
-
-# Work package folders, once they exist: owned by the work package leader.
-# ? Domonkos's GitHub account is still missing.
-# /wp3/            @Goszmarton
-# /wp4/            @<Domonkos>
-# /wp5/            @ildikobarna
+# Work package folders and the research log are in the private working
+# repository, RC2S2/llm-social-stakes-work, which has its own CODEOWNERS
+# (WP3 Márton, WP4 Dorina, WP5 Ildikó).
