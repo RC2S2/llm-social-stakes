@@ -41,12 +41,13 @@ Position in Hungarian: egyetemi docens, tanszékvezető
 Role: Works on the controlled experiments, coding and analysis for Domain 1 (WP3).
 Role in Hungarian: Az 1. terület kontrollált kísérletein, kódolásán és elemzésén dolgozik (WP3).
 
-## Enikő Virágh
-Name in Hungarian: Virágh Enikő
+## [Enikő Virágh](https://rc2s2.elte.hu/en/researcher/eniko-viragh-phd/)
+Name in Hungarian: [Virágh Enikő](https://rc2s2.elte.hu/en/researcher/eniko-viragh-phd/)
 Position: Postdoctoral researcher and Assistant Professor
 Position in Hungarian: posztdoktori kutató, adjunktus
 Role: Analyses Domain 3 (WP5) and helps keep the qualitative work coherent across work packages.
 Role in Hungarian: A 3. terület elemzését végzi (WP5), és összehangolja a munkacsomagok kvalitatív kutatását.
+Photo: assets/team/eniko-viragh.jpg
 
 ## [Dorina Vajda](https://rc2s2.elte.hu/en/researcher/dorina-vajda/)
 Name in Hungarian: [Vajda Dorina](https://rc2s2.elte.hu/researcher/vajda-dorina/)
