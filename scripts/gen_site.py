@@ -138,12 +138,12 @@ def md_sections(name, keys):
             sys.exit(f"content/{name}, line {n}: unknown line (expected keys: {', '.join(keys)}): {line}")
         cur[k.strip()] = v.strip()
     for it in items:
-        missing = [k for k in keys if k not in it]
+        missing = [k for k in keys if k not in it and k != "Photo"]
         if missing:
             sys.exit(f"content/{name}, \"{it['']}\": missing: {', '.join(missing)}")
     return items
 
-TEAM_KEYS = ["Name in Hungarian", "Position", "Position in Hungarian", "Role", "Role in Hungarian"]
+TEAM_KEYS = ["Name in Hungarian", "Position", "Position in Hungarian", "Role", "Role in Hungarian", "Photo"]
 NEWS_KEYS = ["English", "Hungarian"]
 
 # ---------- page bodies ----------
@@ -327,8 +327,13 @@ def domains_body(lang):
 
 def team_table(members, lang, cols):
     en = lang == "en"
-    rows = [(md_inline(m[""] if en else m["Name in Hungarian"]), md_inline(m["Position"] if en else m["Position in Hungarian"]), md_inline(m["Role"] if en else m["Role in Hungarian"]))
-            for m in members]
+    rows = []
+    for m in members:
+        name = md_inline(m[""] if en else m["Name in Hungarian"])
+        if m.get("Photo"):
+            pre = "" if en else "../"
+            name = f'<div class="team__person"><img class="team__photo" src="{pre}{m["Photo"]}" alt="" loading="lazy"><span>{name}</span></div>'
+        rows.append((name, md_inline(m["Position"] if en else m["Position in Hungarian"]), md_inline(m["Role"] if en else m["Role in Hungarian"])))
     tr = "".join(f"<tr><td>{a}</td><td class=\"role\">{b}</td><td class=\"work\">{c}</td></tr>" for a, b, c in rows)
     return f'''<table class="team"><thead><tr><th scope="col">{cols[0]}</th><th scope="col">{cols[1]}</th><th scope="col">{cols[2]}</th></tr></thead><tbody>{tr}</tbody></table>'''
 

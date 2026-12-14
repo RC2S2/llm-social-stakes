@@ -123,6 +123,8 @@ h3{font:700 1.3rem/1.25 var(--display);letter-spacing:-.005em;margin:0 0 .5em}
 .team thead th{font:700 var(--fs-label) var(--display);text-transform:uppercase;letter-spacing:.09em;color:var(--ink-2);border-top:0}
 .team td:first-child{font:700 1.05rem/1.3 var(--display)}
 .team .role{color:var(--ink-2)}
+.team__person{display:flex;align-items:center;gap:12px}
+.team__photo{width:64px;height:82px;object-fit:cover;object-position:center top;border:1px solid var(--hair)}
 
 /* Work plan */
 .gantt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums lining-nums}
