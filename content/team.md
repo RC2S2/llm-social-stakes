@@ -35,7 +35,7 @@ Role: Leads Domain 1 on higher-education tutoring (WP3). He also develops the sc
 Role in Hungarian: A felsőoktatási tutorálással foglalkozó 1. terület vezetője (WP3). A forgatókönyv-sablonok és a felhasználói helyzetre utaló jelzések kidolgozásában is részt vesz.
 
 ## [Miklós Szabó](https://rc2s2.elte.hu/en/researcher/miklos-szabo-phd/)
-Name in Hungarian: Szabó Miklós
+Name in Hungarian: [Szabó Miklós](https://rc2s2.elte.hu/researcher/dr-szabo-miklos/)
 Position: Associate Professor and Head of Department
 Position in Hungarian: egyetemi docens, tanszékvezető
 Role: Works on the controlled experiments, coding and analysis for Domain 1 (WP3).
