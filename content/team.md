@@ -34,7 +34,7 @@ Position in Hungarian: adjunktus
 Role: Leads Domain 1 on higher-education tutoring (WP3). He also develops the scenario templates and cues about user position.
 Role in Hungarian: A felsőoktatási tutorálással foglalkozó 1. terület vezetője (WP3). A forgatókönyv-sablonok és a felhasználói helyzetre utaló jelzések kidolgozásában is részt vesz.
 
-## Miklós Szabó
+## [Miklós Szabó](https://rc2s2.elte.hu/en/researcher/miklos-szabo-phd/)
 Name in Hungarian: Szabó Miklós
 Position: Associate Professor and Head of Department
 Position in Hungarian: egyetemi docens, tanszékvezető
